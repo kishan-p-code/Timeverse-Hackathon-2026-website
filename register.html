@@ -250,6 +250,91 @@
             margin-bottom: 8px;
         }
 
+        .field-error-msg {
+            display: none;
+            font-size: 0.78rem;
+            color: var(--danger);
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        .field-group.has-error .field-error-msg {
+            display: block;
+        }
+
+        .field-group.has-error input,
+        .field-group.has-error textarea,
+        .field-group.has-error select {
+            border-color: var(--danger);
+            background-color: #fffafa;
+        }
+
+        .field-group.has-error input:focus {
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+        }
+
+        .field-group.is-valid input {
+            border-color: #10b981;
+        }
+
+        /* Progress & Draft Status Bar */
+        .progress-bar-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 12px 18px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .progress-meta strong {
+            color: var(--text-main);
+        }
+
+        .draft-pill {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--teal-soft);
+            color: var(--teal);
+            border: 1px solid #99f6e4;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .draft-pill.visible {
+            opacity: 1;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: #ece8dc;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--teal));
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
         input[type="text"],
         input[type="email"],
         input[type="tel"],
@@ -263,7 +348,7 @@
             background: #ffffff;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
-            transition: border-color 0.15s, box-shadow 0.15s;
+            transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
             outline: none;
         }
 
@@ -293,6 +378,62 @@
             height: 15px;
             accent-color: var(--primary);
             cursor: pointer;
+        }
+
+        /* Dynamic Member Rows */
+        .members-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .member-row {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            transition: border-color 0.15s;
+        }
+
+        .member-row.has-error {
+            border-color: var(--danger);
+            background: #fffafa;
+        }
+
+        .member-row-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            gap: 8px;
+        }
+
+        .member-badge {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .member-auto-tag {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--teal);
+            background: var(--teal-soft);
+            border: 1px solid #ccfbf1;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .member-row .field-error-msg {
+            margin-top: 5px;
+        }
+
+        .member-row.has-error .field-error-msg {
+            display: block;
+        }
+
+        .member-row.has-error input {
+            border-color: var(--danger);
         }
 
         /* Google-Forms style radio options */
@@ -383,6 +524,14 @@
             margin-bottom: 8px;
         }
 
+        .upi-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
         .upi-chip {
             display: inline-flex;
             align-items: center;
@@ -390,11 +539,41 @@
             background: #ffffff;
             border: 1px solid var(--border);
             border-radius: 6px;
-            padding: 5px 10px;
+            padding: 6px 10px;
             font-family: 'Share Tech Mono', monospace;
             font-size: 0.825rem;
             font-weight: 600;
             color: var(--text-main);
+        }
+
+        .upi-app-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--teal);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: background-color 0.15s;
+        }
+
+        .upi-app-btn:hover {
+            background: #0d5e58;
+        }
+
+        .fee-pill {
+            display: inline-block;
+            background: var(--primary-soft);
+            color: var(--primary-hover);
+            border: 1px solid #fde68a;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
         }
 
         .copy-btn {
@@ -664,6 +843,29 @@
             }
         }
 
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+
+            .chrono-watermark,
+            .top-nav,
+            .track,
+            #registrationForm,
+            .setup-banner,
+            .success-actions,
+            .footer-note {
+                display: none !important;
+            }
+
+            .success-card.active {
+                display: block !important;
+                box-shadow: none;
+                border: 1px solid #cbd5e1;
+            }
+        }
+
         /* --- Interactive Eye-Tracking Character (Chloe) --- */
         .track {
             width: 100%;
@@ -861,53 +1063,60 @@
         <form id="registrationForm" novalidate>
             <div style="display: flex; flex-direction: column; gap: 16px;">
 
-                <!-- Card 1: Personal Details -->
-                <div class="card">
-                    <div class="chrono-step">Epoch 01 // Traveler Profile</div>
-                    <h2 class="section-heading">Participant Details</h2>
-                    <p class="section-sub">Primary contact details for hackathon updates and verification.</p>
-
-                    <div class="field-group">
-                        <label class="field-label" for="fullName">Full name <span class="req">*</span></label>
-                        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                <!-- Live Progress & Auto-Draft Indicator -->
+                <div class="progress-bar-card" aria-live="polite">
+                    <div class="progress-meta">
+                        <span>Completion: <strong id="progressText">0 / 7 fields ready</strong></span>
+                        <span class="draft-pill" id="draftStatusPill">Draft saved</span>
                     </div>
-
-                    <div class="field-group">
-                        <label class="field-label" for="email">Email address <span class="req">*</span></label>
-                        <input type="email" id="email" name="email" placeholder="example@college.edu" required>
-                    </div>
-
-                    <div class="field-group">
-                        <label class="field-label" for="mobileNumber">Mobile number <span class="req">*</span></label>
-                        <div class="field-hint">Enter a 10-digit WhatsApp / active mobile number.</div>
-                        <input type="tel" id="mobileNumber" name="mobileNumber" placeholder="9876543210" maxlength="15" required>
-                    </div>
-
-                    <div class="field-group">
-                        <label class="field-label" for="collegeName">College / University name <span class="req">*</span></label>
-                        <input type="text" id="collegeName" name="collegeName" placeholder="Enter your college or university name" required>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill"></div>
                     </div>
                 </div>
 
-                <!-- Card 2: Team Details -->
+                <!-- Card 1: Team & Team Lead Details -->
                 <div class="card">
-                    <div class="chrono-step">Epoch 02 // Squadron Manifest</div>
-                    <h2 class="section-heading">Team Details</h2>
-                    <p class="section-sub">Each team can have 1 (solo) or 2 members.</p>
+                    <div class="chrono-step">Epoch 01 // Squadron &amp; Lead</div>
+                    <h2 class="section-heading">Team &amp; Team Lead Details</h2>
+                    <p class="section-sub">Enter your team identity and the team lead's primary contact details.</p>
 
-                    <div class="field-group">
+                    <div class="field-group" data-field="teamName">
                         <label class="field-label" for="teamName">Team name <span class="req">*</span></label>
-                        <input type="text" id="teamName" name="teamName" placeholder="e.g., ChronoBuilders" required>
+                        <input type="text" id="teamName" name="teamName" placeholder="e.g., ChronoBuilders" autocomplete="organization" required>
+                        <div class="field-error-msg" id="teamNameError"></div>
                     </div>
 
-                    <div class="field-group">
-                        <label class="field-label" for="teamLeaderName">Team leader name <span class="req">*</span></label>
-                        <input type="text" id="teamLeaderName" name="teamLeaderName" placeholder="Enter team leader's full name" required>
-                        <label class="inline-helper-row">
-                            <input type="checkbox" id="sameAsFullName">
-                            <span>Same as my full name</span>
-                        </label>
+                    <div class="field-group" data-field="teamLeaderName">
+                        <label class="field-label" for="teamLeaderName">Team lead name <span class="req">*</span></label>
+                        <input type="text" id="teamLeaderName" name="teamLeaderName" placeholder="Enter team lead's full name" autocomplete="name" required>
+                        <div class="field-error-msg" id="teamLeaderNameError"></div>
                     </div>
+
+                    <div class="field-group" data-field="email">
+                        <label class="field-label" for="email">Team lead email address <span class="req">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="example@college.edu" autocomplete="email" required>
+                        <div class="field-error-msg" id="emailError"></div>
+                    </div>
+
+                    <div class="field-group" data-field="mobileNumber">
+                        <label class="field-label" for="mobileNumber">Team lead mobile number <span class="req">*</span></label>
+                        <div class="field-hint">Enter a 10-digit WhatsApp / active mobile number.</div>
+                        <input type="tel" id="mobileNumber" name="mobileNumber" placeholder="9876543210" inputmode="numeric" maxlength="15" autocomplete="tel" required>
+                        <div class="field-error-msg" id="mobileNumberError"></div>
+                    </div>
+
+                    <div class="field-group" data-field="collegeName">
+                        <label class="field-label" for="collegeName">College / University name <span class="req">*</span></label>
+                        <input type="text" id="collegeName" name="collegeName" placeholder="Enter your college or university name" required>
+                        <div class="field-error-msg" id="collegeNameError"></div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Team Members -->
+                <div class="card">
+                    <div class="chrono-step">Epoch 02 // Crew Roster</div>
+                    <h2 class="section-heading">Team Size &amp; Members</h2>
+                    <p class="section-sub">Select your team size (1 solo or 2 duo) and list each member's full name.</p>
 
                     <div class="field-group">
                         <label class="field-label">Number of team members <span class="req">*</span></label>
@@ -923,18 +1132,36 @@
                         </div>
                     </div>
 
-                    <div class="field-group">
-                        <label class="field-label" for="memberNames">Member names <span class="req">*</span></label>
-                        <div class="field-hint" id="memberNamesHint">Enter the participant's full name (for solo, enter your name).</div>
-                        <textarea id="memberNames" name="memberNames" placeholder="e.g., Aarav Mehta, Diya Kulkarni" required></textarea>
+                    <div class="field-group" id="membersFieldGroup">
+                        <label class="field-label">Member name(s) <span class="req">*</span></label>
+                        <div class="field-hint" id="memberNamesHint">Member 1 auto-fills from Team Lead Name (you can edit it if needed).</div>
+
+                        <div class="members-stack">
+                            <div class="member-row" id="member1Row">
+                                <div class="member-row-header">
+                                    <span class="member-badge">Member 1 (Team Lead)</span>
+                                    <span class="member-auto-tag" id="member1SyncBadge">Synced with Lead</span>
+                                </div>
+                                <input type="text" id="member1Name" name="member1Name" placeholder="Enter Member 1 full name" required>
+                                <div class="field-error-msg" id="member1NameError"></div>
+                            </div>
+
+                            <div class="member-row" id="member2Row" style="display: none;">
+                                <div class="member-row-header">
+                                    <span class="member-badge">Member 2 (Teammate)</span>
+                                </div>
+                                <input type="text" id="member2Name" name="member2Name" placeholder="Enter Member 2 full name">
+                                <div class="field-error-msg" id="member2NameError"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Card 3: Payment QR & Screenshot -->
                 <div class="card">
                     <div class="chrono-step">Epoch 03 // Temporal Pass &amp; Payment</div>
-                    <h2 class="section-heading">Payment &amp; Proof Upload</h2>
-                    <p class="section-sub">Scan the Payment QR code below, complete the payment, and upload your screenshot.</p>
+                    <h2 class="section-heading">Payment &amp; Screenshot Upload</h2>
+                    <p class="section-sub">Scan the QR or tap Pay via UPI App, then upload your payment screenshot.</p>
 
                     <div class="field-group">
                         <label class="field-label">Payment QR code</label>
@@ -942,24 +1169,29 @@
                             <div class="qr-box" id="qrContainer" aria-label="Payment QR Code"></div>
                             <div class="qr-details">
                                 <h3 id="payeeNameText">Tantra Utsav - Timeverse Hackathon</h3>
+                                <div class="fee-pill" id="feePill">per team &bull; ₹200</div>
                                 <p id="feeText">₹200 per team (every team member must pay individually as per rules)</p>
-                                <div class="upi-chip">
-                                    <span>UPI ID: <span id="upiIdText">tantrautsav@upi</span></span>
-                                    <button type="button" class="copy-btn" id="copyUpiBtn">Copy</button>
+                                <div class="upi-actions">
+                                    <div class="upi-chip">
+                                        <span>UPI ID: <span id="upiIdText">kishanprajpati154@okhdfcbank</span></span>
+                                        <button type="button" class="copy-btn" id="copyUpiBtn">Copy</button>
+                                    </div>
+                                    <a href="#" class="upi-app-btn" id="upiAppBtn">Pay via UPI App &rarr;</a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="field-group">
+                    <div class="field-group" data-field="paymentScreenshot" id="screenshotFieldGroup">
                         <label class="field-label" for="paymentScreenshot">Payment screenshot <span class="req">*</span></label>
-                        <div class="field-hint">Upload a clear screenshot showing the transaction ID/status (PNG, JPG, WEBP — max 5 MB).</div>
+                        <div class="field-hint">Upload or paste (<code>Ctrl+V</code>) a clear screenshot showing the transaction ID &amp; status (PNG, JPG, WEBP &mdash; max 5 MB).</div>
 
                         <label class="upload-zone" id="uploadZone" for="paymentScreenshot">
                             <input type="file" id="paymentScreenshot" name="paymentScreenshot" accept="image/png,image/jpeg,image/webp" required>
-                            <div class="upload-title">Click to upload or drag &amp; drop screenshot</div>
+                            <div class="upload-title">Click to upload, drag &amp; drop, or paste screenshot</div>
                             <div class="upload-sub">Accepted formats: PNG, JPG, JPEG, WEBP (up to 5 MB)</div>
                         </label>
+                        <div class="field-error-msg" id="paymentScreenshotError"></div>
 
                         <div class="preview-box" id="previewBox">
                             <img id="previewImg" src="" alt="Payment screenshot preview">
@@ -993,6 +1225,7 @@
                 <a href="https://chat.whatsapp.com/CrIOaciIDD9DcQdzLD6b3x" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration: none;">
                     Join Official WhatsApp Group
                 </a>
+                <button type="button" class="btn-outline" id="printPassBtn">Print / Save Pass</button>
                 <button type="button" class="btn-outline" id="registerAnotherBtn">Submit another response</button>
             </div>
         </div>
@@ -1005,6 +1238,7 @@
     <script>
         (function () {
             const cfg = window.TIMEVERSE_CONFIG || {};
+            const DRAFT_STORAGE_KEY = "timeverse_reg_draft_v1";
             const isConfigured =
                 cfg.SUPABASE_URL &&
                 cfg.SUPABASE_ANON_KEY &&
@@ -1019,33 +1253,80 @@
                 document.getElementById("setupBanner").style.display = "block";
             }
 
-            // Populate QR / Payment Info
-            const upiId = cfg.UPI_ID || "tantrautsav@upi";
+            // Form elements
+            const form = document.getElementById("registrationForm");
+            const teamNameInput = document.getElementById("teamName");
+            const teamLeaderInput = document.getElementById("teamLeaderName");
+            const emailInput = document.getElementById("email");
+            const mobileInput = document.getElementById("mobileNumber");
+            const collegeInput = document.getElementById("collegeName");
+            const member1Input = document.getElementById("member1Name");
+            const member2Input = document.getElementById("member2Name");
+            const member1Row = document.getElementById("member1Row");
+            const member2Row = document.getElementById("member2Row");
+            const member1SyncBadge = document.getElementById("member1SyncBadge");
+            const memberNamesHint = document.getElementById("memberNamesHint");
+            const radioOptions = document.querySelectorAll("#memberCountGroup .radio-option");
+            const progressText = document.getElementById("progressText");
+            const progressFill = document.getElementById("progressFill");
+            const draftStatusPill = document.getElementById("draftStatusPill");
+
+            // Payment / QR elements
+            const upiId = cfg.UPI_ID || "kishanprajpati154@okhdfcbank";
             const payeeName = cfg.PAYEE_NAME || "Tantra Utsav - Timeverse Hackathon";
             const feeText = cfg.REGISTRATION_FEE_TEXT || "₹200 per team";
+            const baseAmount = Number(cfg.REGISTRATION_AMOUNT) > 0 ? Number(cfg.REGISTRATION_AMOUNT) : 200;
 
             document.getElementById("upiIdText").textContent = upiId;
             document.getElementById("payeeNameText").textContent = payeeName;
             document.getElementById("feeText").textContent = feeText;
 
             const qrContainer = document.getElementById("qrContainer");
-            if (cfg.PAYMENT_QR_IMAGE_URL) {
-                const img = document.createElement("img");
-                img.src = cfg.PAYMENT_QR_IMAGE_URL;
-                img.alt = "Payment QR Code";
-                qrContainer.appendChild(img);
-            } else if (window.QRCode) {
-                const upiPayload = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&am=200&cu=INR`;
-                new QRCode(qrContainer, {
-                    text: upiPayload,
-                    width: 140,
-                    height: 140,
-                    colorDark: "#0f172a",
-                    colorLight: "#ffffff",
-                    correctLevel: QRCode.CorrectLevel.M
-                });
-            } else {
-                qrContainer.innerHTML = "<span style='font-size:0.75rem;color:#64748b;text-align:center;'>QR Unavailable<br>Use UPI ID</span>";
+            const upiAppBtn = document.getElementById("upiAppBtn");
+            const feePill = document.getElementById("feePill");
+
+            function getSelectedMemberCount() {
+                const checked = document.querySelector("input[name='numberOfMembers']:checked");
+                return checked ? parseInt(checked.value, 10) : 1;
+            }
+
+            function buildUpiPayload() {
+                const team = teamNameInput.value.trim();
+                const note = team ? `Timeverse 2026 - ${team.slice(0, 24)}` : "Timeverse Hackathon 2026";
+                return `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&am=${baseAmount}&cu=INR&tn=${encodeURIComponent(note)}`;
+            }
+
+            function renderPaymentInfo() {
+                const count = getSelectedMemberCount();
+                feePill.textContent = count === 1
+                    ? `Solo (1 Member) • ₹${baseAmount}`
+                    : `Duo (2 Members) • ₹${baseAmount} / member as per rules`;
+
+                const upiPayload = buildUpiPayload();
+                upiAppBtn.href = upiPayload;
+
+                const qrImageUrl = cfg.PAYMENT_QR_IMAGE_URL || "./QRcode.jpeg";
+                if (qrImageUrl) {
+                    if (!qrContainer.querySelector("img")) {
+                        qrContainer.innerHTML = "";
+                        const img = document.createElement("img");
+                        img.src = qrImageUrl;
+                        img.alt = "Payment QR Code";
+                        qrContainer.appendChild(img);
+                    }
+                } else if (window.QRCode) {
+                    qrContainer.innerHTML = "";
+                    new QRCode(qrContainer, {
+                        text: upiPayload,
+                        width: 140,
+                        height: 140,
+                        colorDark: "#0f172a",
+                        colorLight: "#ffffff",
+                        correctLevel: QRCode.CorrectLevel.M
+                    });
+                } else {
+                    qrContainer.innerHTML = "<span style='font-size:0.75rem;color:#64748b;text-align:center;'>QR Unavailable<br>Use UPI ID</span>";
+                }
             }
 
             // Copy UPI ID
@@ -1059,54 +1340,202 @@
                 }
             });
 
-            // Form elements
-            const form = document.getElementById("registrationForm");
-            const fullNameInput = document.getElementById("fullName");
-            const teamLeaderInput = document.getElementById("teamLeaderName");
-            const sameAsFullName = document.getElementById("sameAsFullName");
-            const memberNamesInput = document.getElementById("memberNames");
-            const memberNamesHint = document.getElementById("memberNamesHint");
-            const radioOptions = document.querySelectorAll("#memberCountGroup .radio-option");
+            // Sync Member 1 with Team Lead Name unless user manually diverges
+            let member1ManuallyEdited = false;
 
-            // Sync Team Leader with Full Name when checked
-            sameAsFullName.addEventListener("change", function () {
-                if (this.checked) {
-                    teamLeaderInput.value = fullNameInput.value.trim();
-                }
-            });
-
-            fullNameInput.addEventListener("input", function () {
-                if (sameAsFullName.checked) {
-                    teamLeaderInput.value = this.value;
-                }
-            });
-
-            // Radio card styling + member count hint
-            function updateMemberSelection() {
-                let selectedCount = "1";
-                radioOptions.forEach((opt) => {
-                    const radio = opt.querySelector("input[type='radio']");
-                    if (radio.checked) {
-                        opt.classList.add("selected");
-                        selectedCount = radio.value;
-                    } else {
-                        opt.classList.remove("selected");
-                    }
-                });
-
-                if (selectedCount === "1") {
-                    memberNamesHint.textContent = "Enter the solo participant's full name.";
-                } else {
-                    memberNamesHint.textContent = "List both team members' full names separated by a comma (e.g., Aarav Mehta, Diya Kulkarni).";
+            function syncMember1FromLead() {
+                if (!member1ManuallyEdited) {
+                    member1Input.value = teamLeaderInput.value;
+                    member1SyncBadge.style.display = "inline-block";
                 }
             }
 
-            radioOptions.forEach((opt) => {
-                opt.querySelector("input[type='radio']").addEventListener("change", updateMemberSelection);
+            teamLeaderInput.addEventListener("input", () => {
+                syncMember1FromLead();
+                if (member1Row.classList.contains("has-error")) {
+                    validateMemberField(member1Input, member1Row, "member1NameError", "Please enter Member 1's full name.");
+                }
             });
-            updateMemberSelection();
 
-            // File upload handling
+            member1Input.addEventListener("input", () => {
+                const leadVal = teamLeaderInput.value.trim();
+                const m1Val = member1Input.value.trim();
+                member1ManuallyEdited = m1Val !== "" && m1Val !== leadVal;
+                member1SyncBadge.style.display = member1ManuallyEdited ? "none" : "inline-block";
+            });
+
+            // Radio card styling + dynamic member fields
+            function updateMemberSelection() {
+                const selectedCount = getSelectedMemberCount();
+                radioOptions.forEach((opt) => {
+                    const radio = opt.querySelector("input[type='radio']");
+                    opt.classList.toggle("selected", radio.checked);
+                });
+
+                if (selectedCount === 1) {
+                    member2Row.style.display = "none";
+                    member2Input.required = false;
+                    clearMemberError(member2Row, "member2NameError");
+                    memberNamesHint.textContent = "Member 1 auto-fills from Team Lead Name (you can edit it if needed).";
+                } else {
+                    member2Row.style.display = "block";
+                    member2Input.required = true;
+                    memberNamesHint.textContent = "Enter full names for both team members below.";
+                }
+
+                renderPaymentInfo();
+                updateProgress();
+            }
+
+            radioOptions.forEach((opt) => {
+                opt.querySelector("input[type='radio']").addEventListener("change", () => {
+                    updateMemberSelection();
+                    saveDraft();
+                });
+            });
+
+            // Inline field validation helpers
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const touchedFields = new Set();
+
+            const fieldValidators = {
+                teamName: () => {
+                    const v = teamNameInput.value.trim();
+                    if (!v) return "Please enter your team name.";
+                    if (v.length < 2) return "Team name must be at least 2 characters.";
+                    return "";
+                },
+                teamLeaderName: () => {
+                    const v = teamLeaderInput.value.trim();
+                    if (!v) return "Please enter the team lead's full name.";
+                    if (v.length < 2) return "Please enter a valid full name.";
+                    return "";
+                },
+                email: () => {
+                    const v = emailInput.value.trim();
+                    if (!v) return "Please enter the team lead's email address.";
+                    if (!emailRegex.test(v)) return "Please enter a valid email address (e.g., name@college.edu).";
+                    return "";
+                },
+                mobileNumber: () => {
+                    const v = mobileInput.value.trim();
+                    const digits = v.replace(/\D/g, "");
+                    if (!v) return "Please enter the team lead's mobile number.";
+                    if (digits.length < 10 || digits.length > 13) return "Enter a valid 10-digit mobile number.";
+                    return "";
+                },
+                collegeName: () => {
+                    const v = collegeInput.value.trim();
+                    if (!v) return "Please enter your college or university name.";
+                    return "";
+                }
+            };
+
+            function validateField(fieldKey, forceShow = false) {
+                const group = document.querySelector(`.field-group[data-field="${fieldKey}"]`);
+                const errorEl = document.getElementById(`${fieldKey}Error`);
+                if (!group || !errorEl || !fieldValidators[fieldKey]) return true;
+
+                const err = fieldValidators[fieldKey]();
+                const shouldDisplay = forceShow || touchedFields.has(fieldKey);
+
+                if (err) {
+                    if (shouldDisplay) {
+                        group.classList.add("has-error");
+                        group.classList.remove("is-valid");
+                        errorEl.textContent = err;
+                    }
+                    return false;
+                }
+
+                group.classList.remove("has-error");
+                group.classList.add("is-valid");
+                errorEl.textContent = "";
+                return true;
+            }
+
+            function validateMemberField(inputEl, rowEl, errorId, emptyMsg, forceShow = false) {
+                const errorEl = document.getElementById(errorId);
+                const val = inputEl.value.trim();
+                const key = inputEl.id;
+                if (!val) {
+                    if (forceShow || touchedFields.has(key)) {
+                        rowEl.classList.add("has-error");
+                        errorEl.textContent = emptyMsg;
+                    }
+                    return false;
+                }
+                clearMemberError(rowEl, errorId);
+                return true;
+            }
+
+            function clearMemberError(rowEl, errorId) {
+                rowEl.classList.remove("has-error");
+                const errorEl = document.getElementById(errorId);
+                if (errorEl) errorEl.textContent = "";
+            }
+
+            function validateScreenshot(forceShow = false) {
+                const group = document.getElementById("screenshotFieldGroup");
+                const errorEl = document.getElementById("paymentScreenshotError");
+                if (!selectedFile) {
+                    if (forceShow || touchedFields.has("paymentScreenshot")) {
+                        group.classList.add("has-error");
+                        errorEl.textContent = "Please upload your payment screenshot before submitting.";
+                    }
+                    return false;
+                }
+                group.classList.remove("has-error");
+                errorEl.textContent = "";
+                return true;
+            }
+
+            [
+                ["teamName", teamNameInput],
+                ["teamLeaderName", teamLeaderInput],
+                ["email", emailInput],
+                ["mobileNumber", mobileInput],
+                ["collegeName", collegeInput]
+            ].forEach(([key, input]) => {
+                input.addEventListener("blur", () => {
+                    touchedFields.add(key);
+                    validateField(key, true);
+                });
+                input.addEventListener("input", () => {
+                    if (touchedFields.has(key)) validateField(key, true);
+                    if (key === "teamName") renderPaymentInfo();
+                    updateProgress();
+                    saveDraft();
+                });
+            });
+
+            member1Input.addEventListener("blur", () => {
+                touchedFields.add("member1Name");
+                validateMemberField(member1Input, member1Row, "member1NameError", "Please enter Member 1's full name.", true);
+            });
+            member1Input.addEventListener("input", () => {
+                if (touchedFields.has("member1Name")) {
+                    validateMemberField(member1Input, member1Row, "member1NameError", "Please enter Member 1's full name.", true);
+                }
+                updateProgress();
+                saveDraft();
+            });
+
+            member2Input.addEventListener("blur", () => {
+                if (getSelectedMemberCount() === 2) {
+                    touchedFields.add("member2Name");
+                    validateMemberField(member2Input, member2Row, "member2NameError", "Please enter Member 2's full name.", true);
+                }
+            });
+            member2Input.addEventListener("input", () => {
+                if (touchedFields.has("member2Name")) {
+                    validateMemberField(member2Input, member2Row, "member2NameError", "Please enter Member 2's full name.", true);
+                }
+                updateProgress();
+                saveDraft();
+            });
+
+            // File upload & clipboard paste handling
             const fileInput = document.getElementById("paymentScreenshot");
             const uploadZone = document.getElementById("uploadZone");
             const previewBox = document.getElementById("previewBox");
@@ -1140,13 +1569,15 @@
                 }
 
                 selectedFile = file;
-                previewName.textContent = file.name;
+                previewName.textContent = file.name || "pasted-screenshot.png";
                 previewSize.textContent = formatBytes(file.size);
 
                 const reader = new FileReader();
                 reader.onload = function (e) {
                     previewImg.src = e.target.result;
                     previewBox.classList.add("active");
+                    validateScreenshot(false);
+                    updateProgress();
                 };
                 reader.readAsDataURL(file);
             }
@@ -1174,12 +1605,132 @@
                 }
             });
 
+            // Support pasting a payment screenshot from clipboard (Ctrl+V)
+            document.addEventListener("paste", function (e) {
+                if (form.style.display === "none") return;
+                const items = e.clipboardData?.items;
+                if (!items) return;
+                for (const item of items) {
+                    if (item.type && item.type.startsWith("image/")) {
+                        const file = item.getAsFile();
+                        if (file) {
+                            handleFile(file);
+                            break;
+                        }
+                    }
+                }
+            });
+
             removeFileBtn.addEventListener("click", function () {
                 selectedFile = null;
                 fileInput.value = "";
                 previewImg.src = "";
                 previewBox.classList.remove("active");
+                updateProgress();
             });
+
+            // Live completion progress bar
+            function updateProgress() {
+                const count = getSelectedMemberCount();
+                const checks = [
+                    !fieldValidators.teamName(),
+                    !fieldValidators.teamLeaderName(),
+                    !fieldValidators.email(),
+                    !fieldValidators.mobileNumber(),
+                    !fieldValidators.collegeName(),
+                    Boolean(member1Input.value.trim()),
+                    ...(count === 2 ? [Boolean(member2Input.value.trim())] : []),
+                    Boolean(selectedFile)
+                ];
+                const done = checks.filter(Boolean).length;
+                const total = checks.length;
+                const pct = Math.round((done / total) * 100);
+                progressText.textContent = `${done} / ${total} fields ready`;
+                progressFill.style.width = `${pct}%`;
+            }
+
+            // LocalStorage auto-draft
+            let draftTimer = null;
+            function showDraftPill(label) {
+                draftStatusPill.textContent = label;
+                draftStatusPill.classList.add("visible");
+                clearTimeout(draftTimer);
+                draftTimer = setTimeout(() => {
+                    draftStatusPill.classList.remove("visible");
+                }, 2000);
+            }
+
+            function saveDraft() {
+                try {
+                    const draft = {
+                        teamName: teamNameInput.value,
+                        teamLeaderName: teamLeaderInput.value,
+                        email: emailInput.value,
+                        mobileNumber: mobileInput.value,
+                        collegeName: collegeInput.value,
+                        numberOfMembers: String(getSelectedMemberCount()),
+                        member1Name: member1Input.value,
+                        member2Name: member2Input.value,
+                        member1ManuallyEdited
+                    };
+                    localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
+                    showDraftPill("Draft saved");
+                } catch {
+                    // Ignore storage quota / private mode errors
+                }
+            }
+
+            function clearDraft() {
+                try {
+                    localStorage.removeItem(DRAFT_STORAGE_KEY);
+                    draftStatusPill.classList.remove("visible");
+                } catch {
+                    // Ignore
+                }
+            }
+
+            function restoreDraft() {
+                try {
+                    const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+                    if (!raw) return;
+                    const draft = JSON.parse(raw);
+                    if (!draft || typeof draft !== "object") return;
+
+                    if (draft.teamName) teamNameInput.value = draft.teamName;
+                    if (draft.teamLeaderName) teamLeaderInput.value = draft.teamLeaderName;
+                    if (draft.email) emailInput.value = draft.email;
+                    if (draft.mobileNumber) mobileInput.value = draft.mobileNumber;
+                    if (draft.collegeName) collegeInput.value = draft.collegeName;
+
+                    member1ManuallyEdited = Boolean(draft.member1ManuallyEdited);
+                    if (draft.member1Name) {
+                        member1Input.value = draft.member1Name;
+                    } else {
+                        syncMember1FromLead();
+                    }
+                    member1SyncBadge.style.display = member1ManuallyEdited ? "none" : "inline-block";
+
+                    if (draft.member2Name) member2Input.value = draft.member2Name;
+
+                    if (draft.numberOfMembers === "2") {
+                        const duoRadio = document.querySelector("input[name='numberOfMembers'][value='2']");
+                        if (duoRadio) duoRadio.checked = true;
+                    }
+
+                    const hasAnyText = [
+                        draft.teamName,
+                        draft.teamLeaderName,
+                        draft.email,
+                        draft.mobileNumber,
+                        draft.collegeName
+                    ].some((v) => v && v.trim() !== "");
+                    if (hasAnyText) {
+                        showDraftPill("Draft restored");
+                    }
+                } catch {
+                    // Ignore malformed draft
+                }
+            }
 
             // Error helpers
             const formError = document.getElementById("formError");
@@ -1197,15 +1748,31 @@
             // Clear form
             function resetFormState() {
                 form.reset();
-                sameAsFullName.checked = false;
+                touchedFields.clear();
+                member1ManuallyEdited = false;
+                member1SyncBadge.style.display = "inline-block";
+                document.querySelectorAll(".field-group").forEach((g) => {
+                    g.classList.remove("has-error", "is-valid");
+                });
+                document.querySelectorAll(".field-error-msg").forEach((el) => {
+                    el.textContent = "";
+                });
+                clearMemberError(member1Row, "member1NameError");
+                clearMemberError(member2Row, "member2NameError");
                 selectedFile = null;
                 previewImg.src = "";
                 previewBox.classList.remove("active");
+                clearDraft();
                 updateMemberSelection();
                 hideError();
+                if (window.chloeCtrl) window.chloeCtrl.clearError();
             }
 
             document.getElementById("clearFormBtn").addEventListener("click", resetFormState);
+
+            document.getElementById("printPassBtn").addEventListener("click", function () {
+                window.print();
+            });
 
             document.getElementById("registerAnotherBtn").addEventListener("click", function () {
                 resetFormState();
@@ -1214,6 +1781,11 @@
                 window.scrollTo({ top: 0, behavior: "smooth" });
             });
 
+            // Initialize draft, radio state, QR & progress bar
+            restoreDraft();
+            updateMemberSelection();
+            updateProgress();
+
             // Submit registration to Supabase
             const submitBtn = document.getElementById("submitBtn");
 
@@ -1221,43 +1793,39 @@
                 e.preventDefault();
                 hideError();
 
-                const fullName = fullNameInput.value.trim();
-                const email = document.getElementById("email").value.trim();
-                const mobileNumber = document.getElementById("mobileNumber").value.trim();
-                const collegeName = document.getElementById("collegeName").value.trim();
-                const teamName = document.getElementById("teamName").value.trim();
+                const teamName = teamNameInput.value.trim();
                 const teamLeaderName = teamLeaderInput.value.trim();
-                const numberOfMembers = parseInt(
-                    document.querySelector("input[name='numberOfMembers']:checked").value,
-                    10
-                );
-                const memberNames = memberNamesInput.value.trim();
+                const email = emailInput.value.trim();
+                const mobileNumber = mobileInput.value.trim();
+                const collegeName = collegeInput.value.trim();
+                const numberOfMembers = getSelectedMemberCount();
+                const m1 = member1Input.value.trim();
+                const m2 = member2Input.value.trim();
 
-                if (!fullName || !email || !mobileNumber || !collegeName || !teamName || !teamLeaderName || !memberNames) {
-                    if (!email && window.chloeCtrl) {
-                        window.chloeCtrl.showError("Oops! Email, please!");
+                ["teamName", "teamLeaderName", "email", "mobileNumber", "collegeName", "member1Name", "paymentScreenshot"].forEach((k) => touchedFields.add(k));
+                if (numberOfMembers === 2) touchedFields.add("member2Name");
+
+                const okTeam = validateField("teamName", true);
+                const okLead = validateField("teamLeaderName", true);
+                const okEmail = validateField("email", true);
+                const okMobile = validateField("mobileNumber", true);
+                const okCollege = validateField("collegeName", true);
+                const okM1 = validateMemberField(member1Input, member1Row, "member1NameError", "Please enter Member 1's full name.", true);
+                const okM2 = numberOfMembers === 2
+                    ? validateMemberField(member2Input, member2Row, "member2NameError", "Please enter Member 2's full name.", true)
+                    : true;
+                const okShot = validateScreenshot(true);
+
+                if (!okEmail && window.chloeCtrl) {
+                    window.chloeCtrl.showError(!email ? "Oops! Email, please!" : "Oops! Valid email, please!");
+                }
+
+                if (!okTeam || !okLead || !okEmail || !okMobile || !okCollege || !okM1 || !okM2 || !okShot) {
+                    const firstInvalid = form.querySelector(".has-error input, .has-error");
+                    if (firstInvalid) {
+                        firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
                     }
-                    showError("Please fill in all required fields marked with *.");
-                    return;
-                }
-
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!emailRegex.test(email)) {
-                    if (window.chloeCtrl) {
-                        window.chloeCtrl.showError("Oops! Valid email, please!");
-                    }
-                    showError("Please enter a valid email address.");
-                    return;
-                }
-
-                const digitsOnly = mobileNumber.replace(/\D/g, "");
-                if (digitsOnly.length < 10 || digitsOnly.length > 13) {
-                    showError("Please enter a valid 10-digit mobile number.");
-                    return;
-                }
-
-                if (!selectedFile) {
-                    showError("Please upload your payment screenshot before submitting.");
+                    showError("Please fix the highlighted fields above before submitting.");
                     return;
                 }
 
@@ -1266,11 +1834,17 @@
                     return;
                 }
 
+                const memberNames = numberOfMembers === 2 ? `${m1}, ${m2}` : m1;
+
                 submitBtn.disabled = true;
                 submitBtn.textContent = "Uploading & Submitting...";
 
                 try {
-                    const ext = (selectedFile.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "");
+                    const mimeExt = (selectedFile.type.split("/")[1] || "png").replace("jpeg", "jpg");
+                    const rawNameExt = selectedFile.name && selectedFile.name.includes(".")
+                        ? selectedFile.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "")
+                        : "";
+                    const ext = ["png", "jpg", "jpeg", "webp"].includes(rawNameExt) ? rawNameExt : mimeExt;
                     const safeTeam = teamName.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 24) || "team";
                     const uniqueId = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2, 10));
                     const filePath = `${Date.now()}-${safeTeam}-${uniqueId}.${ext}`;
@@ -1291,7 +1865,7 @@
 
                     const registrationId = crypto.randomUUID ? crypto.randomUUID() : null;
                     const payload = {
-                        full_name: fullName,
+                        full_name: teamLeaderName,
                         email: email,
                         mobile_number: mobileNumber,
                         college_name: collegeName,
@@ -1319,8 +1893,10 @@
                     summaryEl.innerHTML = "";
                     const items = [
                         ["Registration ID", registrationId ? registrationId.slice(0, 8).toUpperCase() : "Recorded"],
-                        ["Participant", fullName],
                         ["Team Name", `${teamName} (${numberOfMembers} ${numberOfMembers === 1 ? "Member" : "Members"})`],
+                        ["Team Lead", teamLeaderName],
+                        ["College", collegeName],
+                        ["Members", memberNames],
                         ["Payment Status", "Pending Admin Verification"]
                     ];
                     items.forEach(([label, val]) => {
@@ -1332,6 +1908,7 @@
                         summaryEl.appendChild(row);
                     });
 
+                    clearDraft();
                     form.style.display = "none";
                     const successCardEl = document.getElementById("successCard");
                     successCardEl.classList.add("active");

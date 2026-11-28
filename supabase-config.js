@@ -16,10 +16,10 @@ window.TIMEVERSE_CONFIG = {
     STORAGE_BUCKET: "payment-screenshots",
 
     // 4. Payment QR Settings
-    // Option A: Provide a path or URL to your UPI QR image (e.g., "./payment-qr.png")
-    PAYMENT_QR_IMAGE_URL: "",
+    // Option A: Provide a path or URL to your UPI QR image (e.g., "./QRcode.jpeg")
+    PAYMENT_QR_IMAGE_URL: "./QRcode.jpeg",
     // Option B: Display your UPI ID & Fee info alongside the QR card
-    UPI_ID: "tantrautsav@upi",
+    UPI_ID: "kishanprajpati154@okhdfcbank",
     PAYEE_NAME: "Tantra Utsav - Timeverse Hackathon",
     REGISTRATION_FEE_TEXT: "₹200 per team (every team member must pay individually as per rules)"
 };
