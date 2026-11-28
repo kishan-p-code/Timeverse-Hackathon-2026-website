@@ -41,22 +41,29 @@ create policy "Allow public registration insert"
         payment_status = 'pending'
     );
 
--- Allow only logged-in admins (authenticated Supabase users) to read registrations
+-- Allow only the designated admin account (tantrautsav26@gmail.com) to read registrations
+-- Note: Create this user in Supabase Dashboard -> Authentication -> Users -> Add user
 drop policy if exists "Allow authenticated admins to view registrations" on public.registrations;
 create policy "Allow authenticated admins to view registrations"
     on public.registrations
     for select
     to authenticated
-    using (true);
+    using (
+        lower(auth.jwt() ->> 'email') = 'tantrautsav26@gmail.com'
+    );
 
--- Allow only logged-in admins to update payment verification status & notes
+-- Allow only the designated admin account to update payment verification status & notes
 drop policy if exists "Allow authenticated admins to update registrations" on public.registrations;
 create policy "Allow authenticated admins to update registrations"
     on public.registrations
     for update
     to authenticated
-    using (true)
-    with check (true);
+    using (
+        lower(auth.jwt() ->> 'email') = 'tantrautsav26@gmail.com'
+    )
+    with check (
+        lower(auth.jwt() ->> 'email') = 'tantrautsav26@gmail.com'
+    );
 
 -- 3. Create Storage Bucket for payment screenshots (private bucket for privacy)
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
@@ -82,7 +89,7 @@ create policy "Allow public screenshot upload"
         bucket_id = 'payment-screenshots'
     );
 
--- Allow authenticated admins to view / create signed URLs for payment screenshots
+-- Allow only the designated admin account to view / create signed URLs for payment screenshots
 drop policy if exists "Allow authenticated admins to read screenshots" on storage.objects;
 create policy "Allow authenticated admins to read screenshots"
     on storage.objects
@@ -90,5 +97,6 @@ create policy "Allow authenticated admins to read screenshots"
     to authenticated
     using (
         bucket_id = 'payment-screenshots'
+        and lower(auth.jwt() ->> 'email') = 'tantrautsav26@gmail.com'
     );
 
