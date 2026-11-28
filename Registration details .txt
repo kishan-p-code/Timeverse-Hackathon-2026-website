@@ -1,0 +1,12 @@
+Full name
+Email address
+Mobile number
+College / University name
+
+Team name
+Team leader name
+Number of team members
+Member names
+
+Payment QR code
+Payment screenshot
