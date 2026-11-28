@@ -957,7 +957,6 @@
 
     <nav class="top-nav">
         <a href="./index.html" class="nav-link">&larr; Back to Hackathon Home</a>
-        <a href="./admin.html" class="nav-link">Admin Portal &rarr;</a>
     </nav>
 
     <div class="form-wrapper">
@@ -1170,7 +1169,7 @@
                             <div class="qr-details">
                                 <h3 id="payeeNameText">Tantra Utsav - Timeverse Hackathon</h3>
                                 <div class="fee-pill" id="feePill">per team &bull; ₹200</div>
-                                <p id="feeText">₹200 per team (every team member must pay individually as per rules)</p>
+                                
                                 <div class="upi-actions">
                                     <div class="upi-chip">
                                         <span>UPI ID: <span id="upiIdText">kishanprajpati154@okhdfcbank</span></span>
@@ -1274,12 +1273,10 @@
             // Payment / QR elements
             const upiId = cfg.UPI_ID || "kishanprajpati154@okhdfcbank";
             const payeeName = cfg.PAYEE_NAME || "Tantra Utsav - Timeverse Hackathon";
-            const feeText = cfg.REGISTRATION_FEE_TEXT || "₹200 per team";
             const baseAmount = Number(cfg.REGISTRATION_AMOUNT) > 0 ? Number(cfg.REGISTRATION_AMOUNT) : 200;
 
             document.getElementById("upiIdText").textContent = upiId;
-            document.getElementById("payeeNameText").textContent = payeeName;
-            document.getElementById("feeText").textContent = feeText;
+            document.getElementById("payeeNameText").textContent = payeeName;        
 
             const qrContainer = document.getElementById("qrContainer");
             const upiAppBtn = document.getElementById("upiAppBtn");
@@ -1299,8 +1296,8 @@
             function renderPaymentInfo() {
                 const count = getSelectedMemberCount();
                 feePill.textContent = count === 1
-                    ? `Solo (1 Member) • ₹${baseAmount}`
-                    : `Duo (2 Members) • ₹${baseAmount} / member as per rules`;
+                    ? `Per team • ₹${baseAmount}`
+                    : `Per team • ₹${baseAmount} `;
 
                 const upiPayload = buildUpiPayload();
                 upiAppBtn.href = upiPayload;
