@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Timeverse Hackathon 2026 | Tantra Utsav</title>
     <!-- Google Fonts for Time Machine / Steampunk / Futuristic feel -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
     <style>
         :root {
             --bg-color: #05040a;
@@ -32,14 +35,16 @@
             line-height: 1.6;
             overflow-x: hidden;
             /* Cosmic Time Machine Background */
-            background-image: 
+            background-image:
                 radial-gradient(circle at 50% 20%, rgba(0, 243, 255, 0.1) 0%, transparent 40%),
                 radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
                 url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="%23ffffff" opacity="0.3"/><circle cx="50" cy="50" r="1.5" fill="%2300f3ff" opacity="0.5"/><circle cx="80" cy="20" r="1" fill="%23d4af37" opacity="0.4"/><circle cx="20" cy="80" r="1.5" fill="%23ffffff" opacity="0.2"/></svg>');
             background-attachment: fixed;
         }
 
-        h1, h2, h3 {
+        h1,
+        h2,
+        h3 {
             text-transform: uppercase;
         }
 
@@ -50,17 +55,44 @@
         }
 
         /* --- Animations --- */
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-        @keyframes spin-reverse { 100% { transform: rotate(-360deg); } }
-        @keyframes pulse-glow {
-            0% { box-shadow: 0 0 10px var(--temporal-cyan-glow), inset 0 0 20px var(--temporal-cyan-glow); }
-            50% { box-shadow: 0 0 30px var(--temporal-cyan-glow), inset 0 0 40px var(--temporal-cyan-glow); }
-            100% { box-shadow: 0 0 10px var(--temporal-cyan-glow), inset 0 0 20px var(--temporal-cyan-glow); }
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
         }
+
+        @keyframes spin-reverse {
+            100% {
+                transform: rotate(-360deg);
+            }
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 10px var(--temporal-cyan-glow), inset 0 0 20px var(--temporal-cyan-glow);
+            }
+
+            50% {
+                box-shadow: 0 0 30px var(--temporal-cyan-glow), inset 0 0 40px var(--temporal-cyan-glow);
+            }
+
+            100% {
+                box-shadow: 0 0 10px var(--temporal-cyan-glow), inset 0 0 20px var(--temporal-cyan-glow);
+            }
+        }
+
         @keyframes text-pulse {
-            0% { text-shadow: 0 0 5px var(--temporal-cyan-glow); }
-            50% { text-shadow: 0 0 20px var(--temporal-cyan), 0 0 30px var(--temporal-cyan); }
-            100% { text-shadow: 0 0 5px var(--temporal-cyan-glow); }
+            0% {
+                text-shadow: 0 0 5px var(--temporal-cyan-glow);
+            }
+
+            50% {
+                text-shadow: 0 0 20px var(--temporal-cyan), 0 0 30px var(--temporal-cyan);
+            }
+
+            100% {
+                text-shadow: 0 0 5px var(--temporal-cyan-glow);
+            }
         }
 
         /* --- Hero Section --- */
@@ -92,7 +124,10 @@
         .time-portal::before {
             content: '';
             position: absolute;
-            top: 15px; left: 15px; right: 15px; bottom: 15px;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
             border-radius: 50%;
             border: 1px solid rgba(212, 175, 55, 0.4);
             animation: spin-reverse 20s linear infinite;
@@ -101,7 +136,10 @@
         .time-portal::after {
             content: '';
             position: absolute;
-            top: 40px; left: 40px; right: 40px; bottom: 40px;
+            top: 40px;
+            left: 40px;
+            right: 40px;
+            bottom: 40px;
             border-radius: 50%;
             border: 4px dotted rgba(0, 243, 255, 0.2);
             animation: spin 15s linear infinite;
@@ -116,8 +154,18 @@
             animation: spin 20s linear infinite;
             pointer-events: none;
         }
-        .gear-1 { top: 10%; left: 5%; }
-        .gear-2 { bottom: 10%; right: 5%; font-size: 15rem; animation-direction: reverse; }
+
+        .gear-1 {
+            top: 10%;
+            left: 5%;
+        }
+
+        .gear-2 {
+            bottom: 10%;
+            right: 5%;
+            font-size: 15rem;
+            animation-direction: reverse;
+        }
 
         .college-name {
             font-family: 'Share Tech Mono', monospace;
@@ -143,7 +191,6 @@
             font-size: 4.5rem;
             font-weight: 900;
             background: linear-gradient(180deg, #ffffff 0%, #ffd700 30%, #d4af37 70%, #8a6327 100%);
-            -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             filter: drop-shadow(0 0 15px rgba(0, 243, 255, 0.4)) drop-shadow(0 0 30px rgba(212, 175, 55, 0.6));
             margin-bottom: 5px;
@@ -190,14 +237,14 @@
             background: var(--bg-panel);
             border: 2px solid var(--border-glow);
             padding: 15px;
-            border-radius: 50%; 
+            border-radius: 50%;
             width: 100px;
             height: 100px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 0 15px rgba(0,0,0,0.8), inset 0 0 10px rgba(212, 175, 55, 0.2);
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.8), inset 0 0 10px rgba(212, 175, 55, 0.2);
             position: relative;
         }
 
@@ -277,7 +324,7 @@
             background: #1a1a24;
             color: #555;
             border: 2px solid #333;
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
             cursor: not-allowed;
             text-decoration: line-through;
             font-family: 'Share Tech Mono', monospace;
@@ -285,7 +332,7 @@
 
         .btn-disabled:hover {
             transform: none;
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
         }
 
         .btn-disabled::after {
@@ -308,7 +355,6 @@
             text-align: center;
             font-size: 2.2rem;
             background: linear-gradient(to right, #8a6327, #ffd700, #ffffff, #ffd700, #8a6327);
-            -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 40px;
             position: relative;
@@ -319,7 +365,8 @@
             filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5));
         }
 
-        .section-title::before, .section-title::after {
+        .section-title::before,
+        .section-title::after {
             content: '⚙';
             font-size: 1.5rem;
             color: var(--temporal-cyan);
@@ -430,8 +477,13 @@
             width: 50%;
         }
 
-        .timeline-item.left { left: 0; }
-        .timeline-item.right { left: 50%; }
+        .timeline-item.left {
+            left: 0;
+        }
+
+        .timeline-item.right {
+            left: 50%;
+        }
 
         .timeline-item::after {
             content: '';
@@ -456,10 +508,10 @@
         .timeline-content {
             padding: 25px;
             background: var(--bg-panel);
-            border: 1px solid rgba(255,255,255,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 10px;
             position: relative;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
         }
 
         .timeline-date {
@@ -490,10 +542,11 @@
             padding: 50px 20px;
             margin-top: 20px;
             position: relative;
-            box-shadow: inset 0 0 30px rgba(212, 175, 55, 0.1), 0 10px 30px rgba(0,0,0,0.8);
+            box-shadow: inset 0 0 30px rgba(212, 175, 55, 0.1), 0 10px 30px rgba(0, 0, 0, 0.8);
         }
 
-        .venue-box::before, .venue-box::after {
+        .venue-box::before,
+        .venue-box::after {
             content: '⏳';
             position: absolute;
             top: 50%;
@@ -502,8 +555,13 @@
             opacity: 0.3;
         }
 
-        .venue-box::before { left: 20px; }
-        .venue-box::after { right: 20px; }
+        .venue-box::before {
+            left: 20px;
+        }
+
+        .venue-box::after {
+            right: 20px;
+        }
 
         .venue-name {
             font-family: 'Cinzel', serif;
@@ -520,7 +578,7 @@
             text-align: center;
             padding: 40px 20px;
             border-top: 1px solid var(--border-glow);
-            background: rgba(0,0,0,0.7);
+            background: rgba(0, 0, 0, 0.7);
             margin-top: 40px;
             position: relative;
         }
@@ -534,26 +592,88 @@
 
         /* --- Responsive Design --- */
         @media (max-width: 768px) {
-            .main-title { font-size: 2.8rem; }
-            .subtitle { font-size: 0.9rem; letter-spacing: 4px; }
-            .theme-text { font-size: 0.85rem; text-align: center; }
-            .grid-2 { grid-template-columns: 1fr; }
-            .timeline::after { left: 31px; }
-            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
-            .timeline-item.right { left: 0%; }
-            .timeline-item.left::after, .timeline-item.right::after { left: 21px; }
-            .countdown { flex-wrap: wrap; }
-            .countdown-item { width: 80px; height: 80px; }
-            .countdown-number { font-size: 1.6rem; }
-            .btn-group { flex-direction: column; align-items: center; width: 100%; }
-            .btn { width: 100%; max-width: 300px; }
-            .time-portal { width: 300px; height: 300px; }
-            .gear { display: none; }
-            .venue-box::before, .venue-box::after { display: none; }
-            .section-title { font-size: 1.8rem; }
+            .main-title {
+                font-size: 2.8rem;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+                letter-spacing: 4px;
+            }
+
+            .theme-text {
+                font-size: 0.85rem;
+                text-align: center;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item.right {
+                left: 0%;
+            }
+
+            .timeline-item.left::after,
+            .timeline-item.right::after {
+                left: 21px;
+            }
+
+            .countdown {
+                flex-wrap: wrap;
+            }
+
+            .countdown-item {
+                width: 80px;
+                height: 80px;
+            }
+
+            .countdown-number {
+                font-size: 1.6rem;
+            }
+
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .time-portal {
+                width: 300px;
+                height: 300px;
+            }
+
+            .gear {
+                display: none;
+            }
+
+            .venue-box::before,
+            .venue-box::after {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <!-- Hero Section -->
@@ -561,7 +681,7 @@
         <!-- Background Decorative Gears -->
         <div class="gear gear-1">⚙</div>
         <div class="gear gear-2">⚙</div>
-        
+
         <!-- Central Time Machine Portal -->
         <div class="time-portal"></div>
 
@@ -570,19 +690,23 @@
         <h1 class="main-title">TIMEVERSE HACKATHON</h1>
         <h2 class="subtitle">Explore Past, Present & Future</h2>
         <p class="theme-text">Two-Round Competition | Online Idea Submission + Offline Hackathon</p>
-        
+
         <!-- Countdown to Round 1 Deadline -->
         <div class="countdown" id="countdown">
-            <div class="countdown-item"><span class="countdown-number" id="days">00</span><span class="countdown-label">Days</span></div>
-            <div class="countdown-item"><span class="countdown-number" id="hours">00</span><span class="countdown-label">Hours</span></div>
-            <div class="countdown-item"><span class="countdown-number" id="minutes">00</span><span class="countdown-label">Mins</span></div>
-            <div class="countdown-item"><span class="countdown-number" id="seconds">00</span><span class="countdown-label">Secs</span></div>
+            <div class="countdown-item"><span class="countdown-number" id="days">00</span><span
+                    class="countdown-label">Days</span></div>
+            <div class="countdown-item"><span class="countdown-number" id="hours">00</span><span
+                    class="countdown-label">Hours</span></div>
+            <div class="countdown-item"><span class="countdown-number" id="minutes">00</span><span
+                    class="countdown-label">Mins</span></div>
+            <div class="countdown-item"><span class="countdown-number" id="seconds">00</span><span
+                    class="countdown-label">Secs</span></div>
         </div>
 
         <div class="btn-group">
-            <!-- Coming Soon Button -->
-            <button class="btn btn-disabled" disabled>Registration Coming Soon</button>
-            <a href="https://chat.whatsapp.com/CrIOaciIDD9DcQdzLD6b3x" target="_blank" class="btn btn-whatsapp">Join Official WhatsApp Group</a>
+            <a href="./register.html" class="btn">Register Now</a>
+            <a href="https://chat.whatsapp.com/CrIOaciIDD9DcQdzLD6b3x" target="_blank" class="btn btn-whatsapp">Join
+                Official WhatsApp Group</a>
         </div>
     </header>
 
@@ -591,7 +715,10 @@
         <section>
             <h2 class="section-title">About the Hackathon</h2>
             <div class="card" style="text-align: center; border-left: 1px solid var(--border-glow);">
-                <p>The College Innovation Hackathon is a two-round competition designed to encourage innovation, creativity, problem-solving, and practical technology development among students. Participants will work in teams to identify real-world problems, develop innovative solutions, and present their ideas to an expert judging panel.</p>
+                <p>The College Innovation Hackathon is a two-round competition designed to encourage innovation,
+                    creativity, problem-solving, and practical technology development among students. Participants will
+                    work in teams to identify real-world problems, develop innovative solutions, and present their ideas
+                    to an expert judging panel.</p>
             </div>
         </section>
 
@@ -603,7 +730,8 @@
                     <h3>Round 1: Idea Submission</h3>
                     <ul>
                         <li>Submit one PowerPoint presentation (PPT/PPTX).</li>
-                        <li>Explain problem statement, proposed solution, innovation, feasibility, and planned technologies.</li>
+                        <li>Explain problem statement, proposed solution, innovation, feasibility, and planned
+                            technologies.</li>
                         <li>Top 20 teams will be shortlisted.</li>
                         <li><span class="highlight-text">Deadline: 12 December 2026</span></li>
                     </ul>
@@ -630,9 +758,12 @@
                     <li>Each team must submit one project idea.</li>
                     <li>Teams should present the same core idea submitted in Round 1.</li>
                     <li>Any major change to the original idea must be communicated to the organizers.</li>
-                    <li><strong>Registration Fee:</strong> ₹200 per team (Note: Every team member must pay the registration fee individually).</li>
-                    <li style="color: var(--temporal-cyan); margin-top: 15px; font-weight: bold; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 15px;">
-                        <span class="highlight-text">⏳ Registration Opens: 1 December 2026 (Coming Soon!)</span>
+                    <li><strong>Registration Fee:</strong> ₹200 per team (Note: Every team member must pay the
+                        registration fee individually).</li>
+                    <li
+                        style="color: var(--temporal-cyan); margin-top: 15px; font-weight: bold; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 15px;">
+                        <span class="highlight-text">⏳ Registration Open!</span>
+                        <a href="./register.html" style="color: var(--temporal-cyan); text-decoration: underline; margin-left: 8px;">Fill Registration Form &rarr;</a>
                     </li>
                 </ul>
             </div>
@@ -645,7 +776,7 @@
                 <div class="timeline-item left">
                     <div class="timeline-content">
                         <div class="timeline-date highlight">1 DEC 2026</div>
-                        <p>Registration Opens (Coming Soon)</p>
+                        <p>Registration Opens — <a href="./register.html" style="color: var(--temporal-cyan); text-decoration: underline;">Register Now</a></p>
                     </div>
                 </div>
                 <div class="timeline-item right">
@@ -674,7 +805,10 @@
             <h2 class="section-title">Venue</h2>
             <div class="venue-box">
                 <p class="venue-name">BUNTS SANGHA MUMBAI'S</p>
-                <p style="font-size: 1.1rem; font-family: 'Rajdhani', sans-serif; font-weight: 600; letter-spacing: 1px;">ANNA LEELA COLLEGE OF COMMERCE AND ECONOMICS &<br>SHOBHA JAYARAM SHETTY COLLEGE FOR BMS (AUTONOMOUS)</p>
+                <p
+                    style="font-size: 1.1rem; font-family: 'Rajdhani', sans-serif; font-weight: 600; letter-spacing: 1px;">
+                    ANNA LEELA COLLEGE OF COMMERCE AND ECONOMICS &<br>SHOBHA JAYARAM SHETTY COLLEGE FOR BMS (AUTONOMOUS)
+                </p>
             </div>
         </section>
 
@@ -683,7 +817,11 @@
     <!-- Footer -->
     <footer>
         <p class="footer-text">Stay updated with important announcements, submission instructions, and results.</p>
-        <a href="https://chat.whatsapp.com/CrIOaciIDD9DcQdzLD6b3x" target="_blank" class="btn btn-whatsapp" style="padding: 10px 25px; font-size: 0.9rem; margin-bottom: 20px;">Join WhatsApp Group</a>
+        <div class="btn-group" style="margin-bottom: 20px;">
+            <a href="./register.html" class="btn" style="padding: 10px 25px; font-size: 0.9rem;">Register Now</a>
+            <a href="https://chat.whatsapp.com/CrIOaciIDD9DcQdzLD6b3x" target="_blank" class="btn btn-whatsapp"
+                style="padding: 10px 25px; font-size: 0.9rem;">Join WhatsApp Group</a>
+        </div>
         <p class="footer-text">&copy; 2026 Tantra Utsav - The Intercollegiate Tech Fest. All Rights Reserved.</p>
     </footer>
 
@@ -692,7 +830,7 @@
         // Set the date we're counting down to (Dec 12, 2026 00:00:00)
         const countDownDate = new Date("Dec 12, 2026 00:00:00").getTime();
 
-        const x = setInterval(function() {
+        const x = setInterval(function () {
             const now = new Date().getTime();
             const distance = countDownDate - now;
 
@@ -715,4 +853,5 @@
         }, 1000);
     </script>
 </body>
+
 </html>

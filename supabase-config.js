@@ -7,10 +7,10 @@
 
 window.TIMEVERSE_CONFIG = {
     // 1. Supabase Project URL (e.g., "https://abcdefghijklmno.supabase.co")
-    SUPABASE_URL: "YOUR_SUPABASE_URL",
+    SUPABASE_URL: "https://vaexfjggzzzcwisifewk.supabase.co",
 
     // 2. Supabase Anon / Public Key
-    SUPABASE_ANON_KEY: "YOUR_SUPABASE_ANON_KEY",
+    SUPABASE_ANON_KEY: "sb_publishable_yPtxv3gYYOy8OQrhCPKEkg_raS_z3SN",
 
     // 3. Storage Bucket Name for payment screenshots (must match supabase-setup.sql)
     STORAGE_BUCKET: "payment-screenshots",
