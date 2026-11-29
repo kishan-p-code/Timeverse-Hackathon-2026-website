@@ -975,7 +975,8 @@
             </p>
             <div class="header-meta">
                 <span class="required-note">* Indicates required question</span>
-                <span>Team Size: 1–2 members</span>
+                <span>Team Size: 2–3 members</span>
+                <span>Fee: ₹100 / person</span>
                 <span>Round 1 Deadline: 12 Dec 2026</span>
             </div>
         </div>
@@ -1115,24 +1116,24 @@
                 <div class="card">
                     <div class="chrono-step">Epoch 02 // Crew Roster</div>
                     <h2 class="section-heading">Team Size &amp; Members</h2>
-                    <p class="section-sub">Select your team size (1 solo or 2 duo) and list each member's full name.</p>
+                    <p class="section-sub">Select your team size (2 or 3 members &bull; ₹100 per person) and list each member's full name.</p>
 
                     <div class="field-group">
                         <label class="field-label">Number of team members <span class="req">*</span></label>
                         <div class="radio-grid" id="memberCountGroup">
                             <label class="radio-option selected">
-                                <input type="radio" name="numberOfMembers" value="1" checked>
-                                <span>1 Member (Solo)</span>
+                                <input type="radio" name="numberOfMembers" value="2" checked>
+                                <span>2 Members &mdash; ₹200</span>
                             </label>
                             <label class="radio-option">
-                                <input type="radio" name="numberOfMembers" value="2">
-                                <span>2 Members (Duo)</span>
+                                <input type="radio" name="numberOfMembers" value="3">
+                                <span>3 Members &mdash; ₹300</span>
                             </label>
                         </div>
                     </div>
 
                     <div class="field-group" id="membersFieldGroup">
-                        <label class="field-label">Member name(s) <span class="req">*</span></label>
+                        <label class="field-label">Member names <span class="req">*</span></label>
                         <div class="field-hint" id="memberNamesHint">Member 1 auto-fills from Team Lead Name (you can edit it if needed).</div>
 
                         <div class="members-stack">
@@ -1145,12 +1146,20 @@
                                 <div class="field-error-msg" id="member1NameError"></div>
                             </div>
 
-                            <div class="member-row" id="member2Row" style="display: none;">
+                            <div class="member-row" id="member2Row">
                                 <div class="member-row-header">
                                     <span class="member-badge">Member 2 (Teammate)</span>
                                 </div>
-                                <input type="text" id="member2Name" name="member2Name" placeholder="Enter Member 2 full name">
+                                <input type="text" id="member2Name" name="member2Name" placeholder="Enter Member 2 full name" required>
                                 <div class="field-error-msg" id="member2NameError"></div>
+                            </div>
+
+                            <div class="member-row" id="member3Row" style="display: none;">
+                                <div class="member-row-header">
+                                    <span class="member-badge">Member 3 (Teammate)</span>
+                                </div>
+                                <input type="text" id="member3Name" name="member3Name" placeholder="Enter Member 3 full name">
+                                <div class="field-error-msg" id="member3NameError"></div>
                             </div>
                         </div>
                     </div>
@@ -1160,7 +1169,7 @@
                 <div class="card">
                     <div class="chrono-step">Epoch 03 // Temporal Pass &amp; Payment</div>
                     <h2 class="section-heading">Payment &amp; Screenshot Upload</h2>
-                    <p class="section-sub">Scan the QR or tap Pay via UPI App, then upload your payment screenshot.</p>
+                    <p class="section-sub">Scan the QR code below or tap Pay via UPI App, then upload your payment screenshot.</p>
 
                     <div class="field-group">
                         <label class="field-label">Payment QR code</label>
@@ -1168,14 +1177,14 @@
                             <div class="qr-box" id="qrContainer" aria-label="Payment QR Code"></div>
                             <div class="qr-details">
                                 <h3 id="payeeNameText">Tantra Utsav - Timeverse Hackathon</h3>
-                                <div class="fee-pill" id="feePill">per team &bull; ₹200</div>
-                                
+                                <div class="fee-pill" id="feePill">2 Members &bull; ₹200 (₹100/person)</div>
+                                <p id="feeText">₹100 per person (2 Members: ₹200 | 3 Members: ₹300)</p>
                                 <div class="upi-actions">
                                     <div class="upi-chip">
                                         <span>UPI ID: <span id="upiIdText">kishanprajpati154@okhdfcbank</span></span>
                                         <button type="button" class="copy-btn" id="copyUpiBtn">Copy</button>
                                     </div>
-                                    <a href="#" class="upi-app-btn" id="upiAppBtn">Pay via UPI App &rarr;</a>
+                                    <a href="#" class="upi-app-btn" id="upiAppBtn">Pay ₹200 via UPI App &rarr;</a>
                                 </div>
                             </div>
                         </div>
@@ -1220,6 +1229,7 @@
                 Thank you for registering for <strong>Timeverse Hackathon 2026</strong>. Your payment screenshot has been uploaded and is currently <strong>Pending Verification</strong> by our admin team.
             </p>
             <div class="success-summary" id="successSummary"></div>
+            <p id="emailNotice" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;"></p>
             <div class="success-actions">
                 <a href="https://chat.whatsapp.com/CrIOaciIDD9DcQdzLD6b3x" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration: none;">
                     Join Official WhatsApp Group
@@ -1261,8 +1271,10 @@
             const collegeInput = document.getElementById("collegeName");
             const member1Input = document.getElementById("member1Name");
             const member2Input = document.getElementById("member2Name");
+            const member3Input = document.getElementById("member3Name");
             const member1Row = document.getElementById("member1Row");
             const member2Row = document.getElementById("member2Row");
+            const member3Row = document.getElementById("member3Row");
             const member1SyncBadge = document.getElementById("member1SyncBadge");
             const memberNamesHint = document.getElementById("memberNamesHint");
             const radioOptions = document.querySelectorAll("#memberCountGroup .radio-option");
@@ -1273,10 +1285,15 @@
             // Payment / QR elements
             const upiId = cfg.UPI_ID || "kishanprajpati154@okhdfcbank";
             const payeeName = cfg.PAYEE_NAME || "Tantra Utsav - Timeverse Hackathon";
-            const baseAmount = Number(cfg.REGISTRATION_AMOUNT) > 0 ? Number(cfg.REGISTRATION_AMOUNT) : 200;
+            const feePerPerson = Number(cfg.FEE_PER_PERSON) > 0 ? Number(cfg.FEE_PER_PERSON) : 100;
+            const organizerEmail = cfg.ORGANIZER_EMAIL || "tantrautsav26@gmail.com";
 
             document.getElementById("upiIdText").textContent = upiId;
-            document.getElementById("payeeNameText").textContent = payeeName;        
+            document.getElementById("payeeNameText").textContent = payeeName;
+            const feeTextEl = document.getElementById("feeText");
+            if (feeTextEl && cfg.REGISTRATION_FEE_TEXT) {
+                feeTextEl.textContent = cfg.REGISTRATION_FEE_TEXT;
+            }
 
             const qrContainer = document.getElementById("qrContainer");
             const upiAppBtn = document.getElementById("upiAppBtn");
@@ -1284,33 +1301,47 @@
 
             function getSelectedMemberCount() {
                 const checked = document.querySelector("input[name='numberOfMembers']:checked");
-                return checked ? parseInt(checked.value, 10) : 1;
+                const parsed = checked ? parseInt(checked.value, 10) : 2;
+                return parsed === 3 ? 3 : 2;
             }
 
-            function buildUpiPayload() {
+            function getFeeAmount(count = getSelectedMemberCount()) {
+                return count * feePerPerson;
+            }
+
+            function getQrImageForSize(count) {
+                const map = cfg.PAYMENT_QR_BY_SIZE || {};
+                if (map[count]) return map[count];
+                return count === 3 ? "./Qrcode%20300.jpeg" : "./QRcode200.jpeg";
+            }
+
+            function buildUpiPayload(amount) {
                 const team = teamNameInput.value.trim();
                 const note = team ? `Timeverse 2026 - ${team.slice(0, 24)}` : "Timeverse Hackathon 2026";
-                return `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&am=${baseAmount}&cu=INR&tn=${encodeURIComponent(note)}`;
+                return `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
             }
 
             function renderPaymentInfo() {
                 const count = getSelectedMemberCount();
-                feePill.textContent = count === 1
-                    ? `Per team • ₹${baseAmount}`
-                    : `Per team • ₹${baseAmount} `;
+                const totalFee = getFeeAmount(count);
+                feePill.textContent = `${count} Members • ₹${totalFee} (₹${feePerPerson}/person)`;
 
-                const upiPayload = buildUpiPayload();
+                const upiPayload = buildUpiPayload(totalFee);
                 upiAppBtn.href = upiPayload;
+                upiAppBtn.innerHTML = `Pay ₹${totalFee} via UPI App &rarr;`;
 
-                const qrImageUrl = cfg.PAYMENT_QR_IMAGE_URL || "./QRcode.jpeg";
+                const qrImageUrl = getQrImageForSize(count);
                 if (qrImageUrl) {
-                    if (!qrContainer.querySelector("img")) {
+                    let img = qrContainer.querySelector("img");
+                    if (!img) {
                         qrContainer.innerHTML = "";
-                        const img = document.createElement("img");
-                        img.src = qrImageUrl;
-                        img.alt = "Payment QR Code";
+                        img = document.createElement("img");
                         qrContainer.appendChild(img);
                     }
+                    if (img.getAttribute("src") !== qrImageUrl) {
+                        img.src = qrImageUrl;
+                    }
+                    img.alt = `Payment QR Code for ₹${totalFee}`;
                 } else if (window.QRCode) {
                     qrContainer.innerHTML = "";
                     new QRCode(qrContainer, {
@@ -1361,7 +1392,7 @@
                 member1SyncBadge.style.display = member1ManuallyEdited ? "none" : "inline-block";
             });
 
-            // Radio card styling + dynamic member fields
+            // Radio card styling + dynamic member fields (2–3 members)
             function updateMemberSelection() {
                 const selectedCount = getSelectedMemberCount();
                 radioOptions.forEach((opt) => {
@@ -1369,15 +1400,18 @@
                     opt.classList.toggle("selected", radio.checked);
                 });
 
-                if (selectedCount === 1) {
-                    member2Row.style.display = "none";
-                    member2Input.required = false;
-                    clearMemberError(member2Row, "member2NameError");
-                    memberNamesHint.textContent = "Member 1 auto-fills from Team Lead Name (you can edit it if needed).";
+                member2Row.style.display = "block";
+                member2Input.required = true;
+
+                if (selectedCount === 3) {
+                    member3Row.style.display = "block";
+                    member3Input.required = true;
+                    memberNamesHint.textContent = "Enter full names for all 3 team members below (Member 1 auto-fills from Team Lead Name).";
                 } else {
-                    member2Row.style.display = "block";
-                    member2Input.required = true;
-                    memberNamesHint.textContent = "Enter full names for both team members below.";
+                    member3Row.style.display = "none";
+                    member3Input.required = false;
+                    clearMemberError(member3Row, "member3NameError");
+                    memberNamesHint.textContent = "Enter full names for both team members below (Member 1 auto-fills from Team Lead Name).";
                 }
 
                 renderPaymentInfo();
@@ -1519,14 +1553,26 @@
             });
 
             member2Input.addEventListener("blur", () => {
-                if (getSelectedMemberCount() === 2) {
-                    touchedFields.add("member2Name");
-                    validateMemberField(member2Input, member2Row, "member2NameError", "Please enter Member 2's full name.", true);
-                }
+                touchedFields.add("member2Name");
+                validateMemberField(member2Input, member2Row, "member2NameError", "Please enter Member 2's full name.", true);
             });
             member2Input.addEventListener("input", () => {
                 if (touchedFields.has("member2Name")) {
                     validateMemberField(member2Input, member2Row, "member2NameError", "Please enter Member 2's full name.", true);
+                }
+                updateProgress();
+                saveDraft();
+            });
+
+            member3Input.addEventListener("blur", () => {
+                if (getSelectedMemberCount() === 3) {
+                    touchedFields.add("member3Name");
+                    validateMemberField(member3Input, member3Row, "member3NameError", "Please enter Member 3's full name.", true);
+                }
+            });
+            member3Input.addEventListener("input", () => {
+                if (touchedFields.has("member3Name")) {
+                    validateMemberField(member3Input, member3Row, "member3NameError", "Please enter Member 3's full name.", true);
                 }
                 updateProgress();
                 saveDraft();
@@ -1636,7 +1682,8 @@
                     !fieldValidators.mobileNumber(),
                     !fieldValidators.collegeName(),
                     Boolean(member1Input.value.trim()),
-                    ...(count === 2 ? [Boolean(member2Input.value.trim())] : []),
+                    Boolean(member2Input.value.trim()),
+                    ...(count === 3 ? [Boolean(member3Input.value.trim())] : []),
                     Boolean(selectedFile)
                 ];
                 const done = checks.filter(Boolean).length;
@@ -1668,6 +1715,7 @@
                         numberOfMembers: String(getSelectedMemberCount()),
                         member1Name: member1Input.value,
                         member2Name: member2Input.value,
+                        member3Name: member3Input.value,
                         member1ManuallyEdited
                     };
                     localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
@@ -1708,11 +1756,11 @@
                     member1SyncBadge.style.display = member1ManuallyEdited ? "none" : "inline-block";
 
                     if (draft.member2Name) member2Input.value = draft.member2Name;
+                    if (draft.member3Name) member3Input.value = draft.member3Name;
 
-                    if (draft.numberOfMembers === "2") {
-                        const duoRadio = document.querySelector("input[name='numberOfMembers'][value='2']");
-                        if (duoRadio) duoRadio.checked = true;
-                    }
+                    const targetCount = draft.numberOfMembers === "3" ? "3" : "2";
+                    const targetRadio = document.querySelector(`input[name='numberOfMembers'][value='${targetCount}']`);
+                    if (targetRadio) targetRadio.checked = true;
 
                     const hasAnyText = [
                         draft.teamName,
@@ -1756,6 +1804,7 @@
                 });
                 clearMemberError(member1Row, "member1NameError");
                 clearMemberError(member2Row, "member2NameError");
+                clearMemberError(member3Row, "member3NameError");
                 selectedFile = null;
                 previewImg.src = "";
                 previewBox.classList.remove("active");
@@ -1783,6 +1832,78 @@
             updateMemberSelection();
             updateProgress();
 
+            // Send confirmation email to team lead from tantrautsav26@gmail.com
+            async function sendConfirmationEmail(details) {
+                // Option A (No Supabase): Google Apps Script Web App deployed under tantrautsav26@gmail.com
+                if (cfg.GOOGLE_SCRIPT_EMAIL_URL) {
+                    try {
+                        const res = await fetch(cfg.GOOGLE_SCRIPT_EMAIL_URL, {
+                            method: "POST",
+                            headers: { "Content-Type": "text/plain;charset=utf-8" },
+                            body: JSON.stringify(details)
+                        });
+                        if (res.ok) {
+                            const data = await res.json().catch(() => ({ ok: true }));
+                            if (data && data.ok !== false) {
+                                return { sent: true, via: "google-apps-script" };
+                            }
+                        }
+                        console.warn("Google Apps Script email returned non-OK status:", res.status);
+                    } catch (err) {
+                        console.warn("Google Apps Script email failed:", err);
+                    }
+                }
+
+                // Option B (No Supabase): EmailJS (if configured in supabase-config.js)
+                if (cfg.EMAILJS_PUBLIC_KEY && cfg.EMAILJS_SERVICE_ID && cfg.EMAILJS_TEMPLATE_ID) {
+                    try {
+                        const emailjsMod = await import("https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm");
+                        const emailjs = emailjsMod.default || emailjsMod;
+                        await emailjs.send(
+                            cfg.EMAILJS_SERVICE_ID,
+                            cfg.EMAILJS_TEMPLATE_ID,
+                            {
+                                to_email: details.email,
+                                to_name: details.teamLeaderName,
+                                from_email: organizerEmail,
+                                reply_to: organizerEmail,
+                                registration_id: details.registrationId,
+                                team_name: details.teamName,
+                                team_leader_name: details.teamLeaderName,
+                                email: details.email,
+                                mobile_number: details.mobileNumber,
+                                college_name: details.collegeName,
+                                number_of_members: String(details.numberOfMembers),
+                                member_names: details.memberNames,
+                                fee_amount: `₹${details.feeAmount}`,
+                                payment_status: "Pending Admin Verification"
+                            },
+                            { publicKey: cfg.EMAILJS_PUBLIC_KEY }
+                        );
+                        return { sent: true, via: "emailjs" };
+                    } catch (err) {
+                        console.warn("EmailJS send failed:", err);
+                    }
+                }
+
+                // Option C (Opt-in only): Supabase Edge Function
+                if (supabaseClient && cfg.ENABLE_EMAIL_EDGE_FUNCTION === true) {
+                    try {
+                        const { data, error } = await supabaseClient.functions.invoke("send-registration-email", {
+                            body: details
+                        });
+                        if (!error && data && data.ok) {
+                            return { sent: true, via: "edge-function" };
+                        }
+                        console.warn("Edge function email skipped/failed:", error || data);
+                    } catch (err) {
+                        console.warn("Edge function email error:", err);
+                    }
+                }
+
+                return { sent: false };
+            }
+
             // Submit registration to Supabase
             const submitBtn = document.getElementById("submitBtn");
 
@@ -1796,11 +1917,13 @@
                 const mobileNumber = mobileInput.value.trim();
                 const collegeName = collegeInput.value.trim();
                 const numberOfMembers = getSelectedMemberCount();
+                const feeAmount = getFeeAmount(numberOfMembers);
                 const m1 = member1Input.value.trim();
                 const m2 = member2Input.value.trim();
+                const m3 = member3Input.value.trim();
 
-                ["teamName", "teamLeaderName", "email", "mobileNumber", "collegeName", "member1Name", "paymentScreenshot"].forEach((k) => touchedFields.add(k));
-                if (numberOfMembers === 2) touchedFields.add("member2Name");
+                ["teamName", "teamLeaderName", "email", "mobileNumber", "collegeName", "member1Name", "member2Name", "paymentScreenshot"].forEach((k) => touchedFields.add(k));
+                if (numberOfMembers === 3) touchedFields.add("member3Name");
 
                 const okTeam = validateField("teamName", true);
                 const okLead = validateField("teamLeaderName", true);
@@ -1808,8 +1931,9 @@
                 const okMobile = validateField("mobileNumber", true);
                 const okCollege = validateField("collegeName", true);
                 const okM1 = validateMemberField(member1Input, member1Row, "member1NameError", "Please enter Member 1's full name.", true);
-                const okM2 = numberOfMembers === 2
-                    ? validateMemberField(member2Input, member2Row, "member2NameError", "Please enter Member 2's full name.", true)
+                const okM2 = validateMemberField(member2Input, member2Row, "member2NameError", "Please enter Member 2's full name.", true);
+                const okM3 = numberOfMembers === 3
+                    ? validateMemberField(member3Input, member3Row, "member3NameError", "Please enter Member 3's full name.", true)
                     : true;
                 const okShot = validateScreenshot(true);
 
@@ -1817,7 +1941,7 @@
                     window.chloeCtrl.showError(!email ? "Oops! Email, please!" : "Oops! Valid email, please!");
                 }
 
-                if (!okTeam || !okLead || !okEmail || !okMobile || !okCollege || !okM1 || !okM2 || !okShot) {
+                if (!okTeam || !okLead || !okEmail || !okMobile || !okCollege || !okM1 || !okM2 || !okM3 || !okShot) {
                     const firstInvalid = form.querySelector(".has-error input, .has-error");
                     if (firstInvalid) {
                         firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1831,7 +1955,7 @@
                     return;
                 }
 
-                const memberNames = numberOfMembers === 2 ? `${m1}, ${m2}` : m1;
+                const memberNames = numberOfMembers === 3 ? `${m1}, ${m2}, ${m3}` : `${m1}, ${m2}`;
 
                 submitBtn.disabled = true;
                 submitBtn.textContent = "Uploading & Submitting...";
@@ -1861,6 +1985,7 @@
                     }
 
                     const registrationId = crypto.randomUUID ? crypto.randomUUID() : null;
+                    const shortRegId = registrationId ? registrationId.slice(0, 8).toUpperCase() : "Recorded";
                     const payload = {
                         full_name: teamLeaderName,
                         email: email,
@@ -1885,15 +2010,31 @@
                         throw new Error("Could not save registration: " + insertError.message);
                     }
 
+                    submitBtn.textContent = "Sending Confirmation Email...";
+                    const emailResult = await sendConfirmationEmail({
+                        registrationId: shortRegId,
+                        teamName,
+                        teamLeaderName,
+                        email,
+                        mobileNumber,
+                        collegeName,
+                        numberOfMembers,
+                        memberNames,
+                        feeAmount
+                    });
+
                     // Show success state
                     const summaryEl = document.getElementById("successSummary");
                     summaryEl.innerHTML = "";
                     const items = [
-                        ["Registration ID", registrationId ? registrationId.slice(0, 8).toUpperCase() : "Recorded"],
-                        ["Team Name", `${teamName} (${numberOfMembers} ${numberOfMembers === 1 ? "Member" : "Members"})`],
+                        ["Registration ID", shortRegId],
+                        ["Team Name", `${teamName} (${numberOfMembers} Members)`],
                         ["Team Lead", teamLeaderName],
+                        ["Email", email],
+                        ["Mobile Number", mobileNumber],
                         ["College", collegeName],
                         ["Members", memberNames],
+                        ["Fee Payable", `₹${feeAmount} (₹${feePerPerson}/person)`],
                         ["Payment Status", "Pending Admin Verification"]
                     ];
                     items.forEach(([label, val]) => {
@@ -1904,6 +2045,13 @@
                         row.appendChild(document.createTextNode(val));
                         summaryEl.appendChild(row);
                     });
+
+                    const emailNoticeEl = document.getElementById("emailNotice");
+                    if (emailNoticeEl) {
+                        emailNoticeEl.textContent = emailResult.sent
+                            ? `A confirmation email with these details has been sent from ${organizerEmail} to ${email}.`
+                            : `Please save or print this pass for your records (confirmation email service from ${organizerEmail} is pending server activation).`;
+                    }
 
                     clearDraft();
                     form.style.display = "none";

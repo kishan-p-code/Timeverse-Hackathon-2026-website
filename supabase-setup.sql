@@ -28,7 +28,11 @@ create index if not exists registrations_created_at_idx
 create index if not exists registrations_payment_status_idx
     on public.registrations (payment_status);
 
--- 2. Enable Row Level Security (RLS)
+-- 2. Table Privileges & Row Level Security (RLS)
+grant usage on schema public to anon, authenticated;
+grant insert on table public.registrations to anon, authenticated;
+grant select, update on table public.registrations to authenticated;
+
 alter table public.registrations enable row level security;
 
 -- Allow students (anonymous visitors) to submit a registration
