@@ -46,14 +46,185 @@
             transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
         }
 
-        /* Hide heavy dark-theme background effects */
-        .time-portal,
+        /* --- Time Machine & Anime Sticker Animations --- */
+        @keyframes slow-spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes slow-spin-reverse {
+            100% { transform: rotate(-360deg); }
+        }
+
+        @keyframes portal-spin {
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes temporal-float {
+            0%, 100% { transform: translateY(0px) rotate(-3deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+
+        @keyframes temporal-float-alt {
+            0%, 100% { transform: translateY(0px) rotate(4deg); }
+            50% { transform: translateY(-12px) rotate(-3deg); }
+        }
+
+        @keyframes creature-left {
+            0%, 20%, 100% { transform: rotate(0deg); }
+            8%, 12% { transform: rotate(30deg); }
+        }
+
+        @keyframes creature-right {
+            0%, 20%, 100% { transform: rotate(0deg); }
+            8%, 12% { transform: rotate(-60deg); }
+        }
+
         .gear {
-            display: none;
+            position: absolute;
+            font-size: 9rem;
+            line-height: 1;
+            color: rgba(79, 70, 229, 0.08);
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+
+        .gear-1 {
+            top: -28px;
+            left: 4%;
+            animation: slow-spin 26s linear infinite;
+        }
+
+        .gear-2 {
+            bottom: -36px;
+            right: 4%;
+            font-size: 11rem;
+            color: rgba(99, 102, 241, 0.08);
+            animation: slow-spin-reverse 34s linear infinite;
+        }
+
+        .time-portal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 440px;
+            height: 440px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(79, 70, 229, 0.15);
+            pointer-events: none;
+            z-index: 0;
+            animation: portal-spin 60s linear infinite;
+        }
+
+        .time-portal::before {
+            content: '';
+            position: absolute;
+            inset: 34px;
+            border-radius: 50%;
+            border: 1.5px dotted rgba(79, 70, 229, 0.16);
+        }
+
+        .time-portal::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: 150px;
+            background: linear-gradient(to top, rgba(79, 70, 229, 0.22), transparent);
+            transform-origin: bottom center;
+            transform: translate(-50%, -100%);
+        }
+
+        /* Anime Chibi Time-Machine Stickers */
+        .anime-sticker {
+            position: absolute;
+            z-index: 2;
+            filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.14));
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(.22, .61, .36, 1);
+            user-select: none;
+        }
+
+        .anime-sticker:hover {
+            transform: scale(1.12) rotate(0deg) !important;
+        }
+
+        .anime-sticker--left {
+            left: max(20px, calc(50% - 470px));
+            bottom: 34px;
+            width: 118px;
+            animation: temporal-float 5.5s ease-in-out infinite;
+        }
+
+        .anime-sticker--right {
+            right: max(20px, calc(50% - 470px));
+            bottom: 34px;
+            width: 114px;
+            animation: temporal-float-alt 6.2s ease-in-out infinite;
+        }
+
+        .college-header-bar {
+            width: 100%;
+            max-width: 1020px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header-logo {
+            width: 78px;
+            height: 78px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .college-header-bar .college-name {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .sticker-spin-ring {
+            transform-origin: center;
+            animation: slow-spin 14s linear infinite;
+        }
+
+        .card.has-sticker {
+            position: relative;
+        }
+
+        .card-sticker {
+            position: absolute;
+            width: 92px;
+            z-index: 3;
+            filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.16));
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(.22, .61, .36, 1);
+            user-select: none;
+        }
+
+        .card-sticker:hover {
+            transform: scale(1.16) rotate(0deg) !important;
+        }
+
+        .card-sticker--tr {
+            top: -38px;
+            right: -20px;
+            animation: temporal-float 5.2s ease-in-out infinite;
+        }
+
+        .card-sticker--tl {
+            top: -38px;
+            left: -20px;
+            animation: temporal-float-alt 5.8s ease-in-out infinite;
         }
 
         /* --- Hero Section --- */
         .hero {
+            position: relative;
+            overflow: hidden;
             text-align: center;
             padding: 64px 20px 56px;
             background: var(--bg-card);
@@ -61,6 +232,11 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+        }
+
+        .hero > *:not(.gear):not(.time-portal):not(.anime-sticker) {
+            position: relative;
+            z-index: 2;
         }
 
         .college-name {
@@ -132,6 +308,13 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-3px);
+            border-color: rgba(79, 70, 229, 0.35);
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.08);
         }
 
         .countdown-number {
@@ -224,6 +407,35 @@
             border-radius: var(--radius);
             padding: 26px 28px;
             box-shadow: var(--shadow);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .team-req-card {
+            position: relative;
+        }
+
+        .team-req-card::before,
+        .team-req-card::after {
+            position: absolute;
+            top: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .team-req-card::before {
+            content: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAYAAACtWK6eAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAACzNJREFUeNrsnT1MG9kWgK8BiddEyorODaZJzZOb12E3SK/ClKGJ3STbEZQuDaHcIgLK0MRuktdEIWletsL0sfB2qzRrmrhcr9K88s2B6+ysl7HH4/k5d+b7pNFk+TH2mfn2nHPvzJ2SAQhJtVq97+027bZu9+OvhaHvbSO7v5Z9r9frav7MJQ47zBCi5m1bdr+Z0J8SYUSUS9l70owQBDRL0fC2HbvPgnNv+yD7rGVBEBiLIRnikbc1lb21trd1sirFEAQxRIj9BMunOMuwU0+UNoJAWmIcelvFsbc+8LajtERBkGKWUoe26XaZrhWliyAQV/N9rLDHiKNHOUiqmUeQYsgho1Gvze2cRR4ROVqeJOcIAvNmDSmnnhbkI5/YsmuEIDBLDmm+3xv9o1NxI6Ndu54kAwSBIDlEioscl1RhSq66J0l/0Rda4nTKnRzShF8VWA5jP/uVjcVCLHNK5U6O10TiO41yuXw9HA77CIIcyJGAJAiCHEiCIMgB0SRhFMttOTZtQw7h+ec8o1sI4q4cFcNoVRRGVpJBmB9mmNdNOUSK98gRiZvY2RgiSE6Ry0c2CUNkNm0MKbFymD0aNnvA4uzOusARQdwrrX6jtIq1H9mYdnEjJZZbHCNH7P3IMRkkH9mjZm4vQIT4qQfdmUgGcasxh5Rjy0y6G9mjaYpz01MWVIJm2ckgZA+YEmMEcSN7VIhE8lnkrvtHEEQ/+4Qgu1gjiO7sUTPMmKfJpo05gjjCI0KQbcyZB9GbPWQS63cikQk/jGfXySB6aRCC7GOPIHrZIQTZx54Si/IKppRZZBCd1AiBjmOAIDrZIgQ6jgGCkEGADOIcTA4qOQY06foadPk/F/d96KBOBiF7wJRjgSD6WCcEeo4FgpBBgAziFCzKoOhYIAgZBMggANFAEAAEAUAQ5wm74jggCA06IAgAggAgCACCACAIZEqNECAIAIJAJLgXHUFgChVCoAqW/dGCnUVHEF30EUQPzKJTYsEUaoQAQYAG3SUGCEIGgWCuEURHg86jDiixYAo86kAnjGIpgQyiE+ZBFJRXTcNSPzTpEAgP6lRKr9dDkIyzR8UweqU2e9CkZ88hIUAQuDt73Kc5V00fQbLlKc25av5AkGx7j30ioZougmTbe5A9HOhBeARb+tmjZnjEmnp6vV6JDJINx4TAjfIKQdLPHi8MN0Y5U14hSLpybBrmPVzhFwRJVw5pyF8TCWfoI0j6fQellTsNOj1Iitmj6e2aRMK97IEgyctRo7RCEAhuyt8TCee4RJB05JDJQGbL3aPr/w9m0pED/mTkNeg/kEGQA0JkDwSJvyFHjhz1HwgSnxxN5MgF55NfWCEmC4khQsgkYJNoOM9AFmlAkHj7DZnjYIY8p/0HJVZ0OV54uyvkyBUf7voiGWT+RpzrqgqUQRAknBgVc3upOr1GTptzr/8YIUi0JlxWH5EFFhihyi+XQd9AkOkZo4EYxcggCBJODCmhZK3cGtEoDP27hncR5E8pJEvskC0KS2faN1cKJoMIsGkzxBaZAqaVV7kSxE7cTWaAsQAiQ8XwHHKYo7xSL4jv//iyrdv9+GsAiZZX6gSxQvjLH0SAJGmrF8T3GIBxowyQSu8RNDmoQhB72YYMqTY5VqCxvBJKGYghQuxTPkGG/O3W2swziBVDZqcrHB/Q3nukJogtpQ4Ncw6gh9PMBeFuO1DcnA8yFcReviF323HpBjjZnCfSpNusIeXUU44DKETuO9+Y5xdWYpRDmm9ZajOV0al79+6Zhw8f3mzyb+Hbt2/m7du35uzsjFMBFuo9Ys0gWSyY9ubNG/PgwYM7v/flyxezt7fH6QB+ZFJwI8zkoJ/lGOSQJvy/3vaPtD7p48ePzfb2duD319bWbvZeMDgtYMxP3vnwad5fWopBjtSX95eyKo6fgULRjvJLS67JIf3GuOeY9XMAYznmGdpdWJCs5ACIyFHUX1xyTQ4ZqZItzM8BLJI95hbEt9xmpshQbhw/A2SPWZTmkKNibpfbVDE7zjAvhMwerUVeYDmkHCKFDOVWtHzyd+/e3exFktXV1e9lVafTMc+fP+fUAGF3OByOFnmBUkhB5KJDLh8BlzjxssfBoi+yFEKOBnKAY4wW7T1CCWJLK4ZzwTVO572kJGoGOTZcsg5uMZDyKq4XW5qSPWqGm53APY7iyh6zMsghsQbH6HpytON8waWA7CGZo0a8wTEO4n7BJbIH5AQZ1u0nLojNHhXiDQ4R27BumAyyT7zBMVpxNuaBgtiRK1Y8BNca8/OkXnwygzwi3uBYadVK8g+UfNlDJgR/J+bgEAde9jhJ8g/4MwiPHgDXSquTpP+IX5AdYg6UVncI4nuIDYALHC1yG22UDFIj5uAI52mUVpOCbBF3oLQig4Db7CY1IThLECYHwYW+o5v2H12xs+fO8/nz55u9rGgia/LKsj9fv37ltMoHMqT7Ios/vJS37CGrnMi6vB8/fjTPnj3j1MpH37Gb1R8XQdbzGlkRRdbPYp1e+g4yyJSM8urVKyRxk4Ms+o5JQXK/KINIIs8UAadopznfUdgM4i+3yuUyp50b9BddMjROQQoDD9Vxpimva3kzhRKkWq1y+jkgR5ZNeaEFCVoNHtTQSmLhBQSBvMhxru1NIQho4CjuBd8QBPJCO6vLSBBkArlOC9TJ0dL8BgsliFzECMiBIAHwYE819F2QYyxIvyhycPm7DjmMoonAMIKM8n5EpPc4Ozvj1FQih6aJwMJnEJHjyZMnN0/ABeSYlxVvu85zWfXy5UtOTRryhQTJVQbhllvkiJMSa/ICckzpQWxN2OdYQswcuS7HuEkXuhxPiJGW5stHoghyyTGFGLhZgUTrhYdRm3QyCMQlR13b/RyxZBDbh5xzjCEiIsVG3uTwl1jCB44zRKBtHJwAnLfEMjaDvOZ4wxwcaFiaJ0mWx/8YDof/K5fLFcNC1hCu3/i3J8d/8v5BJy9373DsYQZd2290i/BhS5NfqFarV2QRCOAoL/MbUTOIcMp5AHeUVPWiyXFnBrFZ5DdvV+G8AHM7eNPK6yjVLFaCUqlhRIuscVtSnRQ5CKWgb3hZ5MLw7MIiN+KttB617GIGGWcRBCFrFJrloG8Mh8MB8yKFyxoyt/GJUITLIMKBtzVMAR6yU/CsoXJdXA1MXRfLjly0CFNukVJqAzkilFi+UutXr9SSDPIvwpWrckru2+jIJUaEI3qJNdmwq+lH5KGc8sQo2cYP6JSlfWSxBtbACmRgFK+krpFS2B+sVqvSsF9p6Ufk8c5BD8SRlU329vY4un/tM+QKiZOiTvglVmL5Sq2RV2r97P3zx6zftDyxdnt7O/D7a2tr4x6KI3zbZ0g59YlyKsEM4sskTZPxLPvFxcXM555LuVWv14t8bNu2nBpwmiffg3xH6lf7MMxMJBExZskx/jnEgNQF0SAJIIZqQbKUREon2cKUWAVqvtuIkXGTHtC4973GXRa/bqT5pldXV2c+87zT6eS5SRcZZOi9ZZtvRqa0NOkBjbvMj8jVv6kNARd0mFdmvDvMfDsmiJWk4u3emxQnE2W4twAThSPbX5xSRjksiJVEMsihtz0ltGQLBAkWpWGbd64Cng9ZmbBjm276irwK4ssmx97WJMyhpDinhCqQID5RarbsqhHuv5RPl0iBIH5RmlaUSgHjLBJ0ze36x13KJwSZJcq+yfetvCMrBFkCQRYqvR7lpEfp2+3SZgiEQJBYm3kZ9doxKc/IR6RrS6ZfRIqirFGLIAqwskhm2TLZ3sE4sJtkhT/GUpAZEEQdthQTUdbt/n5EcSaf5isn+7WvRBohAUzyfwEGAJmttWmhbjzMAAAAAElFTkSuQmCC");
+            left: 0;
+            transform-origin: top left;
+            animation: creature-left 12s infinite;
+            animation-delay: 3s;
+        }
+
+        .team-req-card::after {
+            content: url("data:image/png;base64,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");
+            right: 0;
+            transform-origin: top right;
+            animation: creature-right 12s infinite;
+            animation-delay: 9s;
         }
 
         .card h3 {
@@ -401,8 +613,41 @@
             margin-bottom: 14px;
         }
 
+        @media (max-width: 900px) {
+            .anime-sticker {
+                display: none;
+            }
+        }
+
         /* --- Responsive Design --- */
         @media (max-width: 768px) {
+            .college-header-bar {
+                gap: 10px;
+                margin-bottom: 16px;
+            }
+
+            .header-logo {
+                width: 52px;
+                height: 52px;
+            }
+
+            .college-header-bar .college-name {
+                font-size: 0.68rem;
+                line-height: 1.35;
+            }
+
+            .card-sticker {
+                width: 68px;
+                top: -28px;
+            }
+
+            .card-sticker--tr {
+                right: -6px;
+            }
+
+            .card-sticker--tl {
+                left: -6px;
+            }
             .main-title {
                 font-size: 2.1rem;
             }
@@ -471,8 +716,41 @@
         <!-- Central Time Machine Portal -->
         <div class="time-portal"></div>
 
-        <div class="college-name">BUNTS SANGHA MUMBAI'S ANNA LEELA COLLEGE OF COMMERCE AND ECONOMICS &
-            SHOBHA JAYARAM SHETTY COLLEGE FOR BMS (AUTONOMOUS)</div>
+        <!-- Anime Chibi Sticker: Dragon Ball (Super Saiyan Warrior) -->
+        <div class="anime-sticker anime-sticker--left" title="Dragon Ball — Super Saiyan Time Warrior!" aria-hidden="true">
+            <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="70" cy="72" r="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="3"/>
+                <circle cx="70" cy="72" r="49" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"/>
+                <!-- Spiky Golden Super Saiyan Hair -->
+                <path d="M36 62 L24 40 L48 44 L44 18 L66 36 L74 14 L84 36 L106 20 L98 46 L118 44 L104 64 Z" fill="#facc15" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+                <!-- Face -->
+                <ellipse cx="70" cy="74" rx="28" ry="25" fill="#fde68a" stroke="#1e293b" stroke-width="3"/>
+                <!-- Determined Anime Eyes & Brows -->
+                <path d="M48 63 L62 67" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                <path d="M92 63 L78 67" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="56" cy="73" rx="4.5" ry="5.5" fill="#0d9488"/>
+                <ellipse cx="84" cy="73" rx="4.5" ry="5.5" fill="#0d9488"/>
+                <circle cx="55" cy="71" r="1.8" fill="#ffffff"/>
+                <circle cx="83" cy="71" r="1.8" fill="#ffffff"/>
+                <!-- Confident Grin -->
+                <path d="M62 85 Q70 91 79 84" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                <!-- Orange Martial Arts Collar -->
+                <path d="M46 95 Q70 108 94 95 L98 110 Q70 120 42 110 Z" fill="#ea580c" stroke="#1e293b" stroke-width="2.5"/>
+                <path d="M58 98 L70 110 L82 98" fill="#2563eb" stroke="#1e293b" stroke-width="2"/>
+                <!-- 4-Star Dragon Sphere -->
+                <circle cx="107" cy="100" r="14" fill="#fb923c" stroke="#1e293b" stroke-width="2.5"/>
+                <circle cx="102" cy="95" r="3.5" fill="#fef08a" opacity="0.75"/>
+                <text x="107" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">★</text>
+            </svg>
+        </div>
+
+
+        <div class="college-header-bar">
+            <img src="./logo.png" alt="College Logo" class="header-logo">
+            <div class="college-name">BUNTS SANGHA MUMBAI'S ANNA LEELA COLLEGE OF COMMERCE AND ECONOMICS &amp;
+                SHOBHA JAYARAM SHETTY COLLEGE FOR BMS (AUTONOMOUS)</div>
+            <img src="./asjclogo%20.png" alt="Tantra Utsav Logo" class="header-logo">
+        </div>
         <div class="fest-name">TANTRA UTSAV 2026-27 PRESENTS</div>
         <h1 class="main-title">TIMEVERSE HACKATHON</h1>
         <h2 class="subtitle">Explore Past, Present & Future</h2>
@@ -501,7 +779,36 @@
         <!-- About Section -->
         <section>
             <h2 class="section-title">About the Hackathon</h2>
-            <div class="card" style="text-align: center;">
+            <div class="card has-sticker" style="text-align: center;">
+                <!-- Anime Chibi Sticker: Pokémon (Electric Mascot) -->
+                <div class="card-sticker card-sticker--tr" title="Pokémon — Electric Spark!" aria-hidden="true">
+                    <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="70" cy="74" r="52" fill="#ffffff" stroke="#e2e8f0" stroke-width="3"/>
+                        <!-- Long Yellow Ears with Black Tips -->
+                        <path d="M44 54 L28 18 L56 42 Z" fill="#facc15" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M28 18 L38 30 L47 26 Z" fill="#1e293b"/>
+                        <path d="M96 54 L112 18 L84 42 Z" fill="#facc15" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M112 18 L102 30 L93 26 Z" fill="#1e293b"/>
+                        <!-- Round Yellow Face -->
+                        <ellipse cx="70" cy="76" rx="34" ry="29" fill="#fde047" stroke="#1e293b" stroke-width="3"/>
+                        <!-- Eyes -->
+                        <circle cx="55" cy="72" r="5.5" fill="#1e293b"/>
+                        <circle cx="85" cy="72" r="5.5" fill="#1e293b"/>
+                        <circle cx="53.5" cy="70" r="2" fill="#ffffff"/>
+                        <circle cx="83.5" cy="70" r="2" fill="#ffffff"/>
+                        <!-- Red Electric Cheeks -->
+                        <circle cx="43" cy="83" r="6.5" fill="#ef4444"/>
+                        <circle cx="97" cy="83" r="6.5" fill="#ef4444"/>
+                        <!-- Cute Smile -->
+                        <path d="M63 83 Q66.5 87 70 83 Q73.5 87 77 83" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                        <!-- Red/White Capsule Badge -->
+                        <circle cx="106" cy="104" r="13" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+                        <path d="M93 104 A13 13 0 0 1 119 104 Z" fill="#ef4444" stroke="#1e293b" stroke-width="2"/>
+                        <circle cx="106" cy="104" r="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                        <!-- Lightning Spark -->
+                        <path d="M22 86 L30 76 L26 86 L33 86 L24 98 L27 88 Z" fill="#f59e0b" stroke="#1e293b" stroke-width="1.5"/>
+                    </svg>
+                </div>
                 <p>The College Innovation Hackathon is a two-round competition designed to encourage innovation,
                     creativity, problem-solving, and practical technology development among students. Participants will
                     work in teams to identify real-world problems, develop innovative solutions, and present their ideas
@@ -513,7 +820,34 @@
         <section>
             <h2 class="section-title">Competition Structure</h2>
             <div class="grid-2">
-                <div class="card">
+                <div class="card has-sticker">
+                    <!-- Anime Chibi Sticker: My Hero Academia (Green Hero) -->
+                    <div class="card-sticker card-sticker--tl" title="My Hero Academia — Plus Ultra!" aria-hidden="true">
+                        <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="70" cy="72" r="54" fill="#ffffff" stroke="#e2e8f0" stroke-width="3"/>
+                            <circle cx="70" cy="72" r="47" fill="#ecfdf5" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4"/>
+                            <!-- Fluffy Dark Green Hair -->
+                            <path d="M36 66 C28 48, 38 30, 54 32 C58 20, 78 18, 86 30 C102 28, 112 46, 104 66 Z" fill="#065f46" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+                            <!-- Face -->
+                            <ellipse cx="70" cy="75" rx="27" ry="24" fill="#ffe4e6" stroke="#1e293b" stroke-width="3"/>
+                            <!-- Big Bright Green Eyes -->
+                            <ellipse cx="57" cy="73" rx="6" ry="7" fill="#10b981" stroke="#1e293b" stroke-width="2"/>
+                            <ellipse cx="83" cy="73" rx="6" ry="7" fill="#10b981" stroke="#1e293b" stroke-width="2"/>
+                            <circle cx="55" cy="70" r="2.2" fill="#ffffff"/>
+                            <circle cx="81" cy="70" r="2.2" fill="#ffffff"/>
+                            <!-- Cute Freckles -->
+                            <circle cx="48" cy="81" r="1.2" fill="#94a3b8"/>
+                            <circle cx="52" cy="83" r="1.2" fill="#94a3b8"/>
+                            <circle cx="92" cy="81" r="1.2" fill="#94a3b8"/>
+                            <circle cx="88" cy="83" r="1.2" fill="#94a3b8"/>
+                            <!-- Smile -->
+                            <path d="M62 86 Q70 92 78 86" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                            <!-- Red Hero Collar & Lightning Sparks -->
+                            <path d="M46 96 Q70 108 94 96 L96 110 Q70 118 44 110 Z" fill="#10b981" stroke="#1e293b" stroke-width="2.5"/>
+                            <path d="M24 44 L32 34 L28 45 L35 45 L26 57 L29 47 Z" fill="#34d399"/>
+                            <path d="M110 38 L118 28 L114 39 L121 39 L112 51 L115 41 Z" fill="#34d399"/>
+                        </svg>
+                    </div>
                     <h3>Round 1: Idea Submission</h3>
                     <ul>
                         <li>Submit one PowerPoint presentation (PPT/PPTX).</li>
@@ -539,17 +873,58 @@
         <!-- Rules & Requirements -->
         <section>
             <h2 class="section-title">Team Requirements</h2>
-            <div class="card">
+            <div class="card team-req-card">
                 <ul>
                     <li><strong>Team Size:</strong> Minimum 2 members, Maximum 3 members.</li>
                     <li>Each team must submit one project idea.</li>
                     <li>Teams should present the same core idea submitted in Round 1.</li>
                     <li>Any major change to the original idea must be communicated to the organizers.</li>
-                    <li><strong>Registration Fee:</strong> ₹100 per person (₹200 for a 2-member team, ₹300 for a 3-member team).</li>
+                    <li><strong>Registration Fee:</strong> ₹100 per person (₹200 for a 2-member team, ₹300 for a
+                        3-member team).</li>
                     <li class="reg-open-item">
                         <span class="highlight-text">Registration Open!</span>
-                        <a href="./register.html" class="inline-link" style="margin-left: 8px;">Fill Registration Form &rarr;</a>
+                        <a href="./register.html" class="inline-link" style="margin-left: 8px;">Fill Registration Form
+                            &rarr;</a>
                     </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Prizes & Participation -->
+        <section>
+            <h2 class="section-title">Win Exciting Cash Prizes!</h2>
+            <div class="card has-sticker">
+                <!-- Anime Chibi Sticker: Demon Slayer (Checkered Haori) -->
+                <div class="card-sticker card-sticker--tr" title="Demon Slayer — Water Breathing!" aria-hidden="true">
+                    <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="70" cy="72" r="54" fill="#ffffff" stroke="#e2e8f0" stroke-width="3"/>
+                        <!-- Burgundy Hair -->
+                        <path d="M38 66 L32 42 L50 38 L58 22 L72 34 L86 24 L94 40 L108 44 L102 66 Z" fill="#7f1d1d" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+                        <!-- Face -->
+                        <ellipse cx="70" cy="74" rx="27" ry="24" fill="#ffe4e6" stroke="#1e293b" stroke-width="3"/>
+                        <!-- Forehead Mark -->
+                        <path d="M52 55 L58 52 L55 59 Z" fill="#be123c"/>
+                        <!-- Kind Determined Eyes -->
+                        <ellipse cx="57" cy="73" rx="5.5" ry="6.5" fill="#991b1b"/>
+                        <ellipse cx="83" cy="73" rx="5.5" ry="6.5" fill="#991b1b"/>
+                        <circle cx="55.5" cy="70.5" r="2" fill="#ffffff"/>
+                        <circle cx="81.5" cy="70.5" r="2" fill="#ffffff"/>
+                        <path d="M63 85 Q70 90 77 85" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                        <!-- Iconic Green & Black Checkered Haori -->
+                        <path d="M44 96 Q70 106 96 96 L100 112 Q70 120 40 112 Z" fill="#10b981" stroke="#1e293b" stroke-width="2.5"/>
+                        <rect x="52" y="99" width="10" height="12" fill="#0f172a"/>
+                        <rect x="78" y="99" width="10" height="12" fill="#0f172a"/>
+                        <!-- Water Wave Swirl -->
+                        <path d="M18 96 Q26 84 36 92 Q42 98 34 106" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </div>
+                <ul>
+                    <li>Exciting cash prizes for the winning teams!</li>
+                    <li>Open to all college students from any stream or domain.</li>
+                    <li>No coding experience required – bring your creativity and innovative ideas!</li>
+                    <li>Build projects, showcase your talent, and compete with other innovators.</li>
+                    <li>All eligible students are welcome to participate!</li>
+                    
                 </ul>
             </div>
         </section>
@@ -588,10 +963,35 @@
         <!-- Venue -->
         <section>
             <h2 class="section-title">Venue</h2>
-            <div class="venue-box">
+            <div class="venue-box has-sticker" style="position: relative;">
+                <!-- Anime Chibi Sticker: Vinland Saga (Viking Warrior) -->
+                <div class="card-sticker card-sticker--tr" title="Vinland Saga — True Warrior!" aria-hidden="true">
+                    <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="70" cy="72" r="54" fill="#ffffff" stroke="#e2e8f0" stroke-width="3"/>
+                        <!-- Tousled Blonde Viking Hair -->
+                        <path d="M36 66 L28 46 L46 38 L52 20 L70 30 L88 22 L96 40 L112 48 L104 68 Z" fill="#fbbf24" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+                        <!-- Face -->
+                        <ellipse cx="70" cy="74" rx="26" ry="23" fill="#ffe4e6" stroke="#1e293b" stroke-width="3"/>
+                        <!-- Focused Amber/Brown Eyes -->
+                        <path d="M49 65 L62 68" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M91 65 L78 68" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                        <ellipse cx="57" cy="74" rx="4.5" ry="5.5" fill="#78350f"/>
+                        <ellipse cx="83" cy="74" rx="4.5" ry="5.5" fill="#78350f"/>
+                        <circle cx="56" cy="72" r="1.7" fill="#ffffff"/>
+                        <circle cx="82" cy="72" r="1.7" fill="#ffffff"/>
+                        <path d="M64 86 Q70 89 76 85" stroke="#1e293b" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+                        <!-- Fur-Trimmed Tunic -->
+                        <path d="M44 96 Q70 104 96 96 L100 112 Q70 120 40 112 Z" fill="#92400e" stroke="#1e293b" stroke-width="2.5"/>
+                        <path d="M44 96 Q57 104 70 98 Q83 104 96 96" stroke="#fef3c7" stroke-width="5" stroke-linecap="round" fill="none"/>
+                        <!-- Twin Daggers -->
+                        <path d="M18 106 L32 90 L36 94 L22 110 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+                        <path d="M122 106 L108 90 L104 94 L118 110 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+                    </svg>
+                </div>
                 <p class="venue-name">BUNTS SANGHA MUMBAI'S</p>
                 <p class="venue-address">
-                    ANNA LEELA COLLEGE OF COMMERCE AND ECONOMICS &amp;<br>SHOBHA JAYARAM SHETTY COLLEGE FOR BMS (AUTONOMOUS)
+                    ANNA LEELA COLLEGE OF COMMERCE AND ECONOMICS &amp;<br>SHOBHA JAYARAM SHETTY COLLEGE FOR BMS
+                    (AUTONOMOUS)
                 </p>
             </div>
         </section>
