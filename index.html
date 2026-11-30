@@ -48,35 +48,73 @@
 
         /* --- Time Machine & Anime Sticker Animations --- */
         @keyframes slow-spin {
-            100% { transform: rotate(360deg); }
+            100% {
+                transform: rotate(360deg);
+            }
         }
 
         @keyframes slow-spin-reverse {
-            100% { transform: rotate(-360deg); }
+            100% {
+                transform: rotate(-360deg);
+            }
         }
 
         @keyframes portal-spin {
-            100% { transform: translate(-50%, -50%) rotate(360deg); }
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
         }
 
         @keyframes temporal-float {
-            0%, 100% { transform: translateY(0px) rotate(-3deg); }
-            50% { transform: translateY(-10px) rotate(3deg); }
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(-3deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(3deg);
+            }
         }
 
         @keyframes temporal-float-alt {
-            0%, 100% { transform: translateY(0px) rotate(4deg); }
-            50% { transform: translateY(-12px) rotate(-3deg); }
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(4deg);
+            }
+
+            50% {
+                transform: translateY(-12px) rotate(-3deg);
+            }
         }
 
         @keyframes creature-left {
-            0%, 20%, 100% { transform: rotate(0deg); }
-            8%, 12% { transform: rotate(30deg); }
+
+            0%,
+            20%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            8%,
+            12% {
+                transform: rotate(30deg);
+            }
         }
 
         @keyframes creature-right {
-            0%, 20%, 100% { transform: rotate(0deg); }
-            8%, 12% { transform: rotate(-60deg); }
+
+            0%,
+            20%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            8%,
+            12% {
+                transform: rotate(-60deg);
+            }
         }
 
         .gear {
@@ -234,7 +272,7 @@
             align-items: center;
         }
 
-        .hero > *:not(.gear):not(.time-portal):not(.anime-sticker) {
+        .hero>*:not(.gear):not(.time-portal):not(.anime-sticker) {
             position: relative;
             z-index: 2;
         }
@@ -393,6 +431,43 @@
             margin-bottom: 22px;
             letter-spacing: -0.02em;
         }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 26px;
+            background: linear-gradient(135deg, #6366f1, #9333ea);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 18px rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 8px 14px;
+            background: #373aec;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .download-btn:hover {
+            background: #4f46e5;
+            transform: translateY(-2px);
+        }
+
+
 
         /* --- Grid Layouts & Cards --- */
         .grid-2 {
@@ -648,6 +723,7 @@
             .card-sticker--tl {
                 left: -6px;
             }
+
             .main-title {
                 font-size: 2.1rem;
             }
@@ -717,29 +793,33 @@
         <div class="time-portal"></div>
 
         <!-- Anime Chibi Sticker: Dragon Ball (Super Saiyan Warrior) -->
-        <div class="anime-sticker anime-sticker--left" title="Dragon Ball — Super Saiyan Time Warrior!" aria-hidden="true">
+        <div class="anime-sticker anime-sticker--left" title="Dragon Ball — Super Saiyan Time Warrior!"
+            aria-hidden="true">
             <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="70" cy="72" r="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="3"/>
-                <circle cx="70" cy="72" r="49" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"/>
+                <circle cx="70" cy="72" r="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="3" />
+                <circle cx="70" cy="72" r="49" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"
+                    stroke-dasharray="5 4" />
                 <!-- Spiky Golden Super Saiyan Hair -->
-                <path d="M36 62 L24 40 L48 44 L44 18 L66 36 L74 14 L84 36 L106 20 L98 46 L118 44 L104 64 Z" fill="#facc15" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M36 62 L24 40 L48 44 L44 18 L66 36 L74 14 L84 36 L106 20 L98 46 L118 44 L104 64 Z"
+                    fill="#facc15" stroke="#1e293b" stroke-width="3" stroke-linejoin="round" />
                 <!-- Face -->
-                <ellipse cx="70" cy="74" rx="28" ry="25" fill="#fde68a" stroke="#1e293b" stroke-width="3"/>
+                <ellipse cx="70" cy="74" rx="28" ry="25" fill="#fde68a" stroke="#1e293b" stroke-width="3" />
                 <!-- Determined Anime Eyes & Brows -->
-                <path d="M48 63 L62 67" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
-                <path d="M92 63 L78 67" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
-                <ellipse cx="56" cy="73" rx="4.5" ry="5.5" fill="#0d9488"/>
-                <ellipse cx="84" cy="73" rx="4.5" ry="5.5" fill="#0d9488"/>
-                <circle cx="55" cy="71" r="1.8" fill="#ffffff"/>
-                <circle cx="83" cy="71" r="1.8" fill="#ffffff"/>
+                <path d="M48 63 L62 67" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+                <path d="M92 63 L78 67" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+                <ellipse cx="56" cy="73" rx="4.5" ry="5.5" fill="#0d9488" />
+                <ellipse cx="84" cy="73" rx="4.5" ry="5.5" fill="#0d9488" />
+                <circle cx="55" cy="71" r="1.8" fill="#ffffff" />
+                <circle cx="83" cy="71" r="1.8" fill="#ffffff" />
                 <!-- Confident Grin -->
-                <path d="M62 85 Q70 91 79 84" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                <path d="M62 85 Q70 91 79 84" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" fill="none" />
                 <!-- Orange Martial Arts Collar -->
-                <path d="M46 95 Q70 108 94 95 L98 110 Q70 120 42 110 Z" fill="#ea580c" stroke="#1e293b" stroke-width="2.5"/>
-                <path d="M58 98 L70 110 L82 98" fill="#2563eb" stroke="#1e293b" stroke-width="2"/>
+                <path d="M46 95 Q70 108 94 95 L98 110 Q70 120 42 110 Z" fill="#ea580c" stroke="#1e293b"
+                    stroke-width="2.5" />
+                <path d="M58 98 L70 110 L82 98" fill="#2563eb" stroke="#1e293b" stroke-width="2" />
                 <!-- 4-Star Dragon Sphere -->
-                <circle cx="107" cy="100" r="14" fill="#fb923c" stroke="#1e293b" stroke-width="2.5"/>
-                <circle cx="102" cy="95" r="3.5" fill="#fef08a" opacity="0.75"/>
+                <circle cx="107" cy="100" r="14" fill="#fb923c" stroke="#1e293b" stroke-width="2.5" />
+                <circle cx="102" cy="95" r="3.5" fill="#fef08a" opacity="0.75" />
                 <text x="107" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">★</text>
             </svg>
         </div>
@@ -783,30 +863,34 @@
                 <!-- Anime Chibi Sticker: Pokémon (Electric Mascot) -->
                 <div class="card-sticker card-sticker--tr" title="Pokémon — Electric Spark!" aria-hidden="true">
                     <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="70" cy="74" r="52" fill="#ffffff" stroke="#e2e8f0" stroke-width="3"/>
+                        <circle cx="70" cy="74" r="52" fill="#ffffff" stroke="#e2e8f0" stroke-width="3" />
                         <!-- Long Yellow Ears with Black Tips -->
-                        <path d="M44 54 L28 18 L56 42 Z" fill="#facc15" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
-                        <path d="M28 18 L38 30 L47 26 Z" fill="#1e293b"/>
-                        <path d="M96 54 L112 18 L84 42 Z" fill="#facc15" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
-                        <path d="M112 18 L102 30 L93 26 Z" fill="#1e293b"/>
+                        <path d="M44 54 L28 18 L56 42 Z" fill="#facc15" stroke="#1e293b" stroke-width="3"
+                            stroke-linejoin="round" />
+                        <path d="M28 18 L38 30 L47 26 Z" fill="#1e293b" />
+                        <path d="M96 54 L112 18 L84 42 Z" fill="#facc15" stroke="#1e293b" stroke-width="3"
+                            stroke-linejoin="round" />
+                        <path d="M112 18 L102 30 L93 26 Z" fill="#1e293b" />
                         <!-- Round Yellow Face -->
-                        <ellipse cx="70" cy="76" rx="34" ry="29" fill="#fde047" stroke="#1e293b" stroke-width="3"/>
+                        <ellipse cx="70" cy="76" rx="34" ry="29" fill="#fde047" stroke="#1e293b" stroke-width="3" />
                         <!-- Eyes -->
-                        <circle cx="55" cy="72" r="5.5" fill="#1e293b"/>
-                        <circle cx="85" cy="72" r="5.5" fill="#1e293b"/>
-                        <circle cx="53.5" cy="70" r="2" fill="#ffffff"/>
-                        <circle cx="83.5" cy="70" r="2" fill="#ffffff"/>
+                        <circle cx="55" cy="72" r="5.5" fill="#1e293b" />
+                        <circle cx="85" cy="72" r="5.5" fill="#1e293b" />
+                        <circle cx="53.5" cy="70" r="2" fill="#ffffff" />
+                        <circle cx="83.5" cy="70" r="2" fill="#ffffff" />
                         <!-- Red Electric Cheeks -->
-                        <circle cx="43" cy="83" r="6.5" fill="#ef4444"/>
-                        <circle cx="97" cy="83" r="6.5" fill="#ef4444"/>
+                        <circle cx="43" cy="83" r="6.5" fill="#ef4444" />
+                        <circle cx="97" cy="83" r="6.5" fill="#ef4444" />
                         <!-- Cute Smile -->
-                        <path d="M63 83 Q66.5 87 70 83 Q73.5 87 77 83" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                        <path d="M63 83 Q66.5 87 70 83 Q73.5 87 77 83" stroke="#1e293b" stroke-width="2.5"
+                            stroke-linecap="round" fill="none" />
                         <!-- Red/White Capsule Badge -->
-                        <circle cx="106" cy="104" r="13" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
-                        <path d="M93 104 A13 13 0 0 1 119 104 Z" fill="#ef4444" stroke="#1e293b" stroke-width="2"/>
-                        <circle cx="106" cy="104" r="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                        <circle cx="106" cy="104" r="13" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" />
+                        <path d="M93 104 A13 13 0 0 1 119 104 Z" fill="#ef4444" stroke="#1e293b" stroke-width="2" />
+                        <circle cx="106" cy="104" r="4" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
                         <!-- Lightning Spark -->
-                        <path d="M22 86 L30 76 L26 86 L33 86 L24 98 L27 88 Z" fill="#f59e0b" stroke="#1e293b" stroke-width="1.5"/>
+                        <path d="M22 86 L30 76 L26 86 L33 86 L24 98 L27 88 Z" fill="#f59e0b" stroke="#1e293b"
+                            stroke-width="1.5" />
                     </svg>
                 </div>
                 <p>The College Innovation Hackathon is a two-round competition designed to encourage innovation,
@@ -822,30 +906,35 @@
             <div class="grid-2">
                 <div class="card has-sticker">
                     <!-- Anime Chibi Sticker: My Hero Academia (Green Hero) -->
-                    <div class="card-sticker card-sticker--tl" title="My Hero Academia — Plus Ultra!" aria-hidden="true">
+                    <div class="card-sticker card-sticker--tl" title="My Hero Academia — Plus Ultra!"
+                        aria-hidden="true">
                         <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="70" cy="72" r="54" fill="#ffffff" stroke="#e2e8f0" stroke-width="3"/>
-                            <circle cx="70" cy="72" r="47" fill="#ecfdf5" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4"/>
+                            <circle cx="70" cy="72" r="54" fill="#ffffff" stroke="#e2e8f0" stroke-width="3" />
+                            <circle cx="70" cy="72" r="47" fill="#ecfdf5" stroke="#10b981" stroke-width="2"
+                                stroke-dasharray="5 4" />
                             <!-- Fluffy Dark Green Hair -->
-                            <path d="M36 66 C28 48, 38 30, 54 32 C58 20, 78 18, 86 30 C102 28, 112 46, 104 66 Z" fill="#065f46" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M36 66 C28 48, 38 30, 54 32 C58 20, 78 18, 86 30 C102 28, 112 46, 104 66 Z"
+                                fill="#065f46" stroke="#1e293b" stroke-width="3" stroke-linejoin="round" />
                             <!-- Face -->
-                            <ellipse cx="70" cy="75" rx="27" ry="24" fill="#ffe4e6" stroke="#1e293b" stroke-width="3"/>
+                            <ellipse cx="70" cy="75" rx="27" ry="24" fill="#ffe4e6" stroke="#1e293b" stroke-width="3" />
                             <!-- Big Bright Green Eyes -->
-                            <ellipse cx="57" cy="73" rx="6" ry="7" fill="#10b981" stroke="#1e293b" stroke-width="2"/>
-                            <ellipse cx="83" cy="73" rx="6" ry="7" fill="#10b981" stroke="#1e293b" stroke-width="2"/>
-                            <circle cx="55" cy="70" r="2.2" fill="#ffffff"/>
-                            <circle cx="81" cy="70" r="2.2" fill="#ffffff"/>
+                            <ellipse cx="57" cy="73" rx="6" ry="7" fill="#10b981" stroke="#1e293b" stroke-width="2" />
+                            <ellipse cx="83" cy="73" rx="6" ry="7" fill="#10b981" stroke="#1e293b" stroke-width="2" />
+                            <circle cx="55" cy="70" r="2.2" fill="#ffffff" />
+                            <circle cx="81" cy="70" r="2.2" fill="#ffffff" />
                             <!-- Cute Freckles -->
-                            <circle cx="48" cy="81" r="1.2" fill="#94a3b8"/>
-                            <circle cx="52" cy="83" r="1.2" fill="#94a3b8"/>
-                            <circle cx="92" cy="81" r="1.2" fill="#94a3b8"/>
-                            <circle cx="88" cy="83" r="1.2" fill="#94a3b8"/>
+                            <circle cx="48" cy="81" r="1.2" fill="#94a3b8" />
+                            <circle cx="52" cy="83" r="1.2" fill="#94a3b8" />
+                            <circle cx="92" cy="81" r="1.2" fill="#94a3b8" />
+                            <circle cx="88" cy="83" r="1.2" fill="#94a3b8" />
                             <!-- Smile -->
-                            <path d="M62 86 Q70 92 78 86" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                            <path d="M62 86 Q70 92 78 86" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"
+                                fill="none" />
                             <!-- Red Hero Collar & Lightning Sparks -->
-                            <path d="M46 96 Q70 108 94 96 L96 110 Q70 118 44 110 Z" fill="#10b981" stroke="#1e293b" stroke-width="2.5"/>
-                            <path d="M24 44 L32 34 L28 45 L35 45 L26 57 L29 47 Z" fill="#34d399"/>
-                            <path d="M110 38 L118 28 L114 39 L121 39 L112 51 L115 41 Z" fill="#34d399"/>
+                            <path d="M46 96 Q70 108 94 96 L96 110 Q70 118 44 110 Z" fill="#10b981" stroke="#1e293b"
+                                stroke-width="2.5" />
+                            <path d="M24 44 L32 34 L28 45 L35 45 L26 57 L29 47 Z" fill="#34d399" />
+                            <path d="M110 38 L118 28 L114 39 L121 39 L112 51 L115 41 Z" fill="#34d399" />
                         </svg>
                     </div>
                     <h3>Round 1: Idea Submission</h3>
@@ -854,14 +943,26 @@
                         <li>Explain problem statement, proposed solution, innovation, feasibility, and planned
                             technologies.</li>
                         <li>Top 20 teams will be shortlisted.</li>
-                        <li><span class="highlight-text">Deadline: 12 December 2026</span></li>
+                        <li><span class="highlight-text">Deadline: 12 December 2026 To 13 December 2026</span></li>
+                        <li><span class="highlight-text">The Results Will Be Announced on 16 December 2026. </span></li>
+                        <br>
+                        <a href="Timeverse_Hackathon_PPT_Template.pptx" download="Hackathon_PPT_Template.pptx"
+                            class="download-btn">
+                            <span class="download-icon">⬇</span>
+                            Download PPT Template
+                        </a>
+                        <br><br>
+                        <a href="problem.html" class="download-btn">
+                            View Problem Statements
+                        </a>
+
                     </ul>
                 </div>
                 <div class="card">
                     <h3>Round 2: Offline Hackathon</h3>
                     <ul>
                         <li>Only shortlisted teams will participate.</li>
-                        <li>Develop or improve a working prototype based on the submitted idea.</li>
+                        <li>Develop a working prototype based on the submitted idea.</li>
                         <li>Bring your own laptops, chargers, and required project materials.</li>
                         <li>Demonstrate projects and explain to judges.</li>
                         <li><span class="highlight-text">Date: 19 December 2026</span></li>
@@ -870,17 +971,26 @@
             </div>
         </section>
 
+
+
         <!-- Rules & Requirements -->
         <section>
-            <h2 class="section-title">Team Requirements</h2>
+            <h2 class="section-title">Hackathon Rules & Guidelines</h2>
+
             <div class="card team-req-card">
                 <ul>
+                    <h3><span class="highlight-text">Please read the rules carefully. </span></h3>
+
                     <li><strong>Team Size:</strong> Minimum 2 members, Maximum 3 members.</li>
-                    <li>Each team must submit one project idea.</li>
-                    <li>Teams should present the same core idea submitted in Round 1.</li>
-                    <li>Any major change to the original idea must be communicated to the organizers.</li>
-                    <li><strong>Registration Fee:</strong> ₹100 per person (₹200 for a 2-member team, ₹300 for a
-                        3-member team).</li>
+                    <li>Each team can submit one project idea.</li>
+                    <li>AI tools and AI code generators are allowed.</li>
+                    <li>Vibe coding tools like Cursor, Windsurf, Lovable, Bolt, ChatGPT and GitHub Copilot are
+                        permitted.</li>
+                    <li>Participants must understand and explain their code.</li>
+                    <li>All teams must submit their PPT before the deadline.</li>
+                    <li>Shortlisted teams must develop a working prototype (website, mobile app, etc.).</li>
+                    <li>All team members must actively participate.</li>
+                    <li>Judges' decisions will be final.</li>
                     <li class="reg-open-item">
                         <span class="highlight-text">Registration Open!</span>
                         <a href="./register.html" class="inline-link" style="margin-left: 8px;">Fill Registration Form
@@ -897,34 +1007,38 @@
                 <!-- Anime Chibi Sticker: Demon Slayer (Checkered Haori) -->
                 <div class="card-sticker card-sticker--tr" title="Demon Slayer — Water Breathing!" aria-hidden="true">
                     <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="70" cy="72" r="54" fill="#ffffff" stroke="#e2e8f0" stroke-width="3"/>
+                        <circle cx="70" cy="72" r="54" fill="#ffffff" stroke="#e2e8f0" stroke-width="3" />
                         <!-- Burgundy Hair -->
-                        <path d="M38 66 L32 42 L50 38 L58 22 L72 34 L86 24 L94 40 L108 44 L102 66 Z" fill="#7f1d1d" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M38 66 L32 42 L50 38 L58 22 L72 34 L86 24 L94 40 L108 44 L102 66 Z" fill="#7f1d1d"
+                            stroke="#1e293b" stroke-width="3" stroke-linejoin="round" />
                         <!-- Face -->
-                        <ellipse cx="70" cy="74" rx="27" ry="24" fill="#ffe4e6" stroke="#1e293b" stroke-width="3"/>
+                        <ellipse cx="70" cy="74" rx="27" ry="24" fill="#ffe4e6" stroke="#1e293b" stroke-width="3" />
                         <!-- Forehead Mark -->
-                        <path d="M52 55 L58 52 L55 59 Z" fill="#be123c"/>
+                        <path d="M52 55 L58 52 L55 59 Z" fill="#be123c" />
                         <!-- Kind Determined Eyes -->
-                        <ellipse cx="57" cy="73" rx="5.5" ry="6.5" fill="#991b1b"/>
-                        <ellipse cx="83" cy="73" rx="5.5" ry="6.5" fill="#991b1b"/>
-                        <circle cx="55.5" cy="70.5" r="2" fill="#ffffff"/>
-                        <circle cx="81.5" cy="70.5" r="2" fill="#ffffff"/>
-                        <path d="M63 85 Q70 90 77 85" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                        <ellipse cx="57" cy="73" rx="5.5" ry="6.5" fill="#991b1b" />
+                        <ellipse cx="83" cy="73" rx="5.5" ry="6.5" fill="#991b1b" />
+                        <circle cx="55.5" cy="70.5" r="2" fill="#ffffff" />
+                        <circle cx="81.5" cy="70.5" r="2" fill="#ffffff" />
+                        <path d="M63 85 Q70 90 77 85" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"
+                            fill="none" />
                         <!-- Iconic Green & Black Checkered Haori -->
-                        <path d="M44 96 Q70 106 96 96 L100 112 Q70 120 40 112 Z" fill="#10b981" stroke="#1e293b" stroke-width="2.5"/>
-                        <rect x="52" y="99" width="10" height="12" fill="#0f172a"/>
-                        <rect x="78" y="99" width="10" height="12" fill="#0f172a"/>
+                        <path d="M44 96 Q70 106 96 96 L100 112 Q70 120 40 112 Z" fill="#10b981" stroke="#1e293b"
+                            stroke-width="2.5" />
+                        <rect x="52" y="99" width="10" height="12" fill="#0f172a" />
+                        <rect x="78" y="99" width="10" height="12" fill="#0f172a" />
                         <!-- Water Wave Swirl -->
-                        <path d="M18 96 Q26 84 36 92 Q42 98 34 106" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round" fill="none"/>
+                        <path d="M18 96 Q26 84 36 92 Q42 98 34 106" stroke="#0ea5e9" stroke-width="4"
+                            stroke-linecap="round" fill="none" />
                     </svg>
                 </div>
                 <ul>
                     <li>Exciting cash prizes for the winning teams!</li>
+                    <li>All participants will receive a Certificate of Participation!</li>
                     <li>Open to all college students from any stream or domain.</li>
-                    <li>No coding experience required – bring your creativity and innovative ideas!</li>
                     <li>Build projects, showcase your talent, and compete with other innovators.</li>
                     <li>All eligible students are welcome to participate!</li>
-                    
+
                 </ul>
             </div>
         </section>
@@ -935,13 +1049,13 @@
             <div class="timeline">
                 <div class="timeline-item left">
                     <div class="timeline-content">
-                        <div class="timeline-date highlight">1 DEC 2026</div>
+
                         <p>Registration Opens — <a href="./register.html" class="inline-link">Register Now</a></p>
                     </div>
                 </div>
                 <div class="timeline-item right">
                     <div class="timeline-content">
-                        <div class="timeline-date">12 DEC 2026</div>
+                        <div class="timeline-date">12 DEC 2026 To 13 DEC 2026</div>
                         <p>Round 1 - PPT Submission Deadline</p>
                     </div>
                 </div>
@@ -967,25 +1081,30 @@
                 <!-- Anime Chibi Sticker: Vinland Saga (Viking Warrior) -->
                 <div class="card-sticker card-sticker--tr" title="Vinland Saga — True Warrior!" aria-hidden="true">
                     <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="70" cy="72" r="54" fill="#ffffff" stroke="#e2e8f0" stroke-width="3"/>
+                        <circle cx="70" cy="72" r="54" fill="#ffffff" stroke="#e2e8f0" stroke-width="3" />
                         <!-- Tousled Blonde Viking Hair -->
-                        <path d="M36 66 L28 46 L46 38 L52 20 L70 30 L88 22 L96 40 L112 48 L104 68 Z" fill="#fbbf24" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M36 66 L28 46 L46 38 L52 20 L70 30 L88 22 L96 40 L112 48 L104 68 Z" fill="#fbbf24"
+                            stroke="#1e293b" stroke-width="3" stroke-linejoin="round" />
                         <!-- Face -->
-                        <ellipse cx="70" cy="74" rx="26" ry="23" fill="#ffe4e6" stroke="#1e293b" stroke-width="3"/>
+                        <ellipse cx="70" cy="74" rx="26" ry="23" fill="#ffe4e6" stroke="#1e293b" stroke-width="3" />
                         <!-- Focused Amber/Brown Eyes -->
-                        <path d="M49 65 L62 68" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
-                        <path d="M91 65 L78 68" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
-                        <ellipse cx="57" cy="74" rx="4.5" ry="5.5" fill="#78350f"/>
-                        <ellipse cx="83" cy="74" rx="4.5" ry="5.5" fill="#78350f"/>
-                        <circle cx="56" cy="72" r="1.7" fill="#ffffff"/>
-                        <circle cx="82" cy="72" r="1.7" fill="#ffffff"/>
-                        <path d="M64 86 Q70 89 76 85" stroke="#1e293b" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+                        <path d="M49 65 L62 68" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+                        <path d="M91 65 L78 68" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+                        <ellipse cx="57" cy="74" rx="4.5" ry="5.5" fill="#78350f" />
+                        <ellipse cx="83" cy="74" rx="4.5" ry="5.5" fill="#78350f" />
+                        <circle cx="56" cy="72" r="1.7" fill="#ffffff" />
+                        <circle cx="82" cy="72" r="1.7" fill="#ffffff" />
+                        <path d="M64 86 Q70 89 76 85" stroke="#1e293b" stroke-width="2.3" stroke-linecap="round"
+                            fill="none" />
                         <!-- Fur-Trimmed Tunic -->
-                        <path d="M44 96 Q70 104 96 96 L100 112 Q70 120 40 112 Z" fill="#92400e" stroke="#1e293b" stroke-width="2.5"/>
-                        <path d="M44 96 Q57 104 70 98 Q83 104 96 96" stroke="#fef3c7" stroke-width="5" stroke-linecap="round" fill="none"/>
+                        <path d="M44 96 Q70 104 96 96 L100 112 Q70 120 40 112 Z" fill="#92400e" stroke="#1e293b"
+                            stroke-width="2.5" />
+                        <path d="M44 96 Q57 104 70 98 Q83 104 96 96" stroke="#fef3c7" stroke-width="5"
+                            stroke-linecap="round" fill="none" />
                         <!-- Twin Daggers -->
-                        <path d="M18 106 L32 90 L36 94 L22 110 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
-                        <path d="M122 106 L108 90 L104 94 L118 110 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+                        <path d="M18 106 L32 90 L36 94 L22 110 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="2" />
+                        <path d="M122 106 L108 90 L104 94 L118 110 Z" fill="#cbd5e1" stroke="#1e293b"
+                            stroke-width="2" />
                     </svg>
                 </div>
                 <p class="venue-name">BUNTS SANGHA MUMBAI'S</p>
