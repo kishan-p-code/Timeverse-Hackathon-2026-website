@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="./supabase-config.js"></script>
     <style>
         :root {
@@ -1037,9 +1038,69 @@
                 renderTable();
             }
 
+            // Send Verified Confirmation Email via EmailJS
+            async function sendVerificationEmail(row, verifiedAt, adminNotes) {
+                const templateId = cfg.EMAILJS_VERIFIED_TEMPLATE_ID || cfg.EMAILJS_TEMPLATE_ID;
+                if (!cfg.EMAILJS_PUBLIC_KEY || !cfg.EMAILJS_SERVICE_ID || !templateId) {
+                    return { sent: false, error: "EmailJS credentials missing in supabase-config.js" };
+                }
+                if (!row || !row.email) {
+                    return { sent: false, error: "Team lead email not found" };
+                }
+
+                try {
+                    let emailjsClient = window.emailjs;
+                    if (!emailjsClient) {
+                        const emailjsMod = await import("https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm");
+                        emailjsClient = emailjsMod.default || emailjsMod;
+                    }
+
+                    emailjsClient.init({ publicKey: cfg.EMAILJS_PUBLIC_KEY });
+
+                    const organizerEmail = cfg.ORGANIZER_EMAIL || "tantrautsav26@gmail.com";
+                    const feePerPerson = Number(cfg.FEE_PER_PERSON) > 0 ? Number(cfg.FEE_PER_PERSON) : 100;
+                    const memberCount = Number(row.number_of_members) || 2;
+                    const feeAmount = memberCount * feePerPerson;
+                    const leaderName = row.team_leader_name || row.full_name || "Team Lead";
+                    const shortRegId = String(row.id || "").slice(0, 8).toUpperCase();
+
+                    await emailjsClient.send(
+                        cfg.EMAILJS_SERVICE_ID,
+                        templateId,
+                        {
+                            to_email: row.email,
+                            user_email: row.email,
+                            email: row.email,
+                            to_name: leaderName,
+                            name: leaderName,
+                            from_email: organizerEmail,
+                            reply_to: organizerEmail,
+                            registration_id: shortRegId,
+                            team_name: row.team_name || "",
+                            team_leader_name: leaderName,
+                            mobile_number: row.mobile_number || "",
+                            college_name: row.college_name || "",
+                            number_of_members: String(memberCount),
+                            member_names: row.member_names || "",
+                            fee_amount: `₹${feeAmount}`,
+                            payment_status: "VERIFIED - Confirmed for Timeverse Hackathon 2026",
+                            verified_at: verifiedAt ? new Date(verifiedAt).toLocaleString("en-IN") : "",
+                            admin_notes: adminNotes || "Payment verified by Admin"
+                        },
+                        { publicKey: cfg.EMAILJS_PUBLIC_KEY }
+                    );
+                    return { sent: true };
+                } catch (err) {
+                    const reason = err?.text || err?.message || "Unknown EmailJS error";
+                    console.warn("Verification EmailJS send failed:", err);
+                    return { sent: false, error: reason };
+                }
+            }
+
             // Update Payment Verification Status
             async function updatePaymentStatus(recordId, newStatus, adminNotes) {
                 const verifiedAt = newStatus === "verified" ? new Date().toISOString() : null;
+                const targetRow = allRegistrations.find((r) => r.id === recordId);
 
                 if (isDemoMode) {
                     allRegistrations = allRegistrations.map((r) =>
@@ -1076,6 +1137,15 @@
                 renderAll();
                 if (activeRecordId === recordId) {
                     syncModalStatus(newStatus);
+                }
+
+                if (newStatus === "verified" && targetRow) {
+                    const emailRes = await sendVerificationEmail(targetRow, verifiedAt, adminNotes);
+                    if (emailRes.sent) {
+                        alert(`Payment verified! Confirmation email sent to ${targetRow.email}.`);
+                    } else {
+                        alert(`Payment verified in database, but email could not be sent: ${emailRes.error}`);
+                    }
                 }
             }
 

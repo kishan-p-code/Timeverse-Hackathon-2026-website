@@ -26,15 +26,10 @@ window.TIMEVERSE_CONFIG = {
     PAYEE_NAME: "Tantra Utsav - Timeverse Hackathon",
     REGISTRATION_FEE_TEXT: "₹100 per person (2 Members: ₹200 | 3 Members: ₹300)",
 
-    // 5. Confirmation Email Settings (from tantrautsav26@gmail.com — No Supabase needed)
+    // 5. Confirmation Email Settings (EmailJS client-side only — tantrautsav26@gmail.com)
     ORGANIZER_EMAIL: "tantrautsav26@gmail.com",
-    // Option A (Recommended, Free with Gmail): Google Apps Script Web App URL deployed from tantrautsav26@gmail.com
-    GOOGLE_SCRIPT_EMAIL_URL: "https://script.google.com/macros/s/AKfycbySF1eTHga7F2ZGLgJkdc6LzbxAbVychEB1ekIB3g1nU6tZ9V3Gp1rozWIAVP97QW29Fg/exec",
-    // Option B: EmailJS client-side credentials connected to tantrautsav26@gmail.com
     EMAILJS_PUBLIC_KEY: "1-eWLNdXjKaaWLJ6l",
     EMAILJS_SERVICE_ID: "tantrautsav26kp@",
-    EMAILJS_TEMPLATE_ID: "template_c03xqe7",
-    // Option C (Disabled by default): Supabase Edge Function
-    ENABLE_EMAIL_EDGE_FUNCTION: false
+    EMAILJS_TEMPLATE_ID: "template_coknkiq"
 };
 

@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="./supabase-config.js"></script>
     <style>
         :root {
@@ -1945,76 +1946,50 @@
             updateMemberSelection();
             updateProgress();
 
-            // Send confirmation email to team lead from tantrautsav26@gmail.com
+            // Send confirmation email to team lead via EmailJS client-side only
             async function sendConfirmationEmail(details) {
-                // Option A (No Supabase): Google Apps Script Web App deployed under tantrautsav26@gmail.com
-                if (cfg.GOOGLE_SCRIPT_EMAIL_URL) {
-                    try {
-                        const res = await fetch(cfg.GOOGLE_SCRIPT_EMAIL_URL, {
-                            method: "POST",
-                            headers: { "Content-Type": "text/plain;charset=utf-8" },
-                            body: JSON.stringify(details)
-                        });
-                        if (res.ok) {
-                            const data = await res.json().catch(() => ({ ok: true }));
-                            if (data && data.ok !== false) {
-                                return { sent: true, via: "google-apps-script" };
-                            }
-                        }
-                        console.warn("Google Apps Script email returned non-OK status:", res.status);
-                    } catch (err) {
-                        console.warn("Google Apps Script email failed:", err);
-                    }
+                if (!cfg.EMAILJS_PUBLIC_KEY || !cfg.EMAILJS_SERVICE_ID || !cfg.EMAILJS_TEMPLATE_ID) {
+                    return { sent: false, error: "EmailJS credentials missing in supabase-config.js" };
                 }
 
-                // Option B (No Supabase): EmailJS (if configured in supabase-config.js)
-                if (cfg.EMAILJS_PUBLIC_KEY && cfg.EMAILJS_SERVICE_ID && cfg.EMAILJS_TEMPLATE_ID) {
-                    try {
+                try {
+                    let emailjsClient = window.emailjs;
+                    if (!emailjsClient) {
                         const emailjsMod = await import("https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm");
-                        const emailjs = emailjsMod.default || emailjsMod;
-                        await emailjs.send(
-                            cfg.EMAILJS_SERVICE_ID,
-                            cfg.EMAILJS_TEMPLATE_ID,
-                            {
-                                to_email: details.email,
-                                to_name: details.teamLeaderName,
-                                from_email: organizerEmail,
-                                reply_to: organizerEmail,
-                                registration_id: details.registrationId,
-                                team_name: details.teamName,
-                                team_leader_name: details.teamLeaderName,
-                                email: details.email,
-                                mobile_number: details.mobileNumber,
-                                college_name: details.collegeName,
-                                number_of_members: String(details.numberOfMembers),
-                                member_names: details.memberNames,
-                                fee_amount: `₹${details.feeAmount}`,
-                                payment_status: "Pending Admin Verification"
-                            },
-                            { publicKey: cfg.EMAILJS_PUBLIC_KEY }
-                        );
-                        return { sent: true, via: "emailjs" };
-                    } catch (err) {
-                        console.warn("EmailJS send failed:", err);
+                        emailjsClient = emailjsMod.default || emailjsMod;
                     }
-                }
 
-                // Option C (Opt-in only): Supabase Edge Function
-                if (supabaseClient && cfg.ENABLE_EMAIL_EDGE_FUNCTION === true) {
-                    try {
-                        const { data, error } = await supabaseClient.functions.invoke("send-registration-email", {
-                            body: details
-                        });
-                        if (!error && data && data.ok) {
-                            return { sent: true, via: "edge-function" };
-                        }
-                        console.warn("Edge function email skipped/failed:", error || data);
-                    } catch (err) {
-                        console.warn("Edge function email error:", err);
-                    }
-                }
+                    emailjsClient.init({ publicKey: cfg.EMAILJS_PUBLIC_KEY });
 
-                return { sent: false };
+                    await emailjsClient.send(
+                        cfg.EMAILJS_SERVICE_ID,
+                        cfg.EMAILJS_TEMPLATE_ID,
+                        {
+                            to_email: details.email,
+                            user_email: details.email,
+                            to_name: details.teamLeaderName,
+                            name: details.teamLeaderName,
+                            from_email: organizerEmail,
+                            reply_to: organizerEmail,
+                            registration_id: details.registrationId,
+                            team_name: details.teamName,
+                            team_leader_name: details.teamLeaderName,
+                            email: details.email,
+                            mobile_number: details.mobileNumber,
+                            college_name: details.collegeName,
+                            number_of_members: String(details.numberOfMembers),
+                            member_names: details.memberNames,
+                            fee_amount: `₹${details.feeAmount}`,
+                            payment_status: "Pending Admin Verification"
+                        },
+                        { publicKey: cfg.EMAILJS_PUBLIC_KEY }
+                    );
+                    return { sent: true, via: "emailjs" };
+                } catch (err) {
+                    const reason = err?.text || err?.message || "Unknown EmailJS error";
+                    console.warn("EmailJS send failed:", err);
+                    return { sent: false, error: reason };
+                }
             }
 
             // Submit registration to Supabase
@@ -2163,7 +2138,7 @@
                     if (emailNoticeEl) {
                         emailNoticeEl.textContent = emailResult.sent
                             ? `A confirmation email with these details has been sent from ${organizerEmail} to ${email}.`
-                            : `Please save or print this pass for your records (confirmation email service from ${organizerEmail} is pending server activation).`;
+                            : `Please save or print this pass for your records (confirmation email could not be sent: ${emailResult.error || "EmailJS not configured"}).`;
                     }
 
                     clearDraft();
