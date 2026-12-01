@@ -22,7 +22,7 @@ window.TIMEVERSE_CONFIG = {
         3: "./Qrcode%20300.jpeg"
     },
     PAYMENT_QR_IMAGE_URL: "./QRcode200.jpeg",
-    UPI_ID: "kishanprajpati154@okhdfcbank",
+    UPI_ID: "sahilsingh272003-1@oksbi",
     PAYEE_NAME: "Tantra Utsav - Timeverse Hackathon",
     REGISTRATION_FEE_TEXT: "₹100 per person (2 Members: ₹200 | 3 Members: ₹300)",
 
