@@ -53,7 +53,7 @@ create policy "Allow authenticated admins to view registrations"
     for select
     to authenticated
     using (
-        lower(auth.jwt() ->> 'email') = 'tantrautsav26@gmail.com'
+        lower(auth.jwt() ->> 'email')  in ('codexclub.alsj@gmail.com', 'tantrautsav26@gmail.com')
     );
 
 -- Allow only the designated admin account to update payment verification status & notes
@@ -63,10 +63,10 @@ create policy "Allow authenticated admins to update registrations"
     for update
     to authenticated
     using (
-        lower(auth.jwt() ->> 'email') = 'tantrautsav26@gmail.com'
+        lower(auth.jwt() ->> 'email')  in ('codexclub.alsj@gmail.com', 'tantrautsav26@gmail.com')
     )
     with check (
-        lower(auth.jwt() ->> 'email') = 'tantrautsav26@gmail.com'
+        lower(auth.jwt() ->> 'email')  in ('codexclub.alsj@gmail.com', 'tantrautsav26@gmail.com')
     );
 
 -- 3. Create Storage Bucket for payment screenshots (private bucket for privacy)
@@ -101,6 +101,6 @@ create policy "Allow authenticated admins to read screenshots"
     to authenticated
     using (
         bucket_id = 'payment-screenshots'
-        and lower(auth.jwt() ->> 'email') = 'tantrautsav26@gmail.com'
+        and lower(auth.jwt() ->> 'email')  in ('codexclub.alsj@gmail.com', 'tantrautsav26@gmail.com')
     );
 
