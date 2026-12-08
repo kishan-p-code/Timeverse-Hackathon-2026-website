@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Registration | Timeverse Hackathon 2026</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -43,31 +46,67 @@
         }
 
         @keyframes slow-spin {
-            100% { transform: rotate(360deg); }
+            100% {
+                transform: rotate(360deg);
+            }
         }
 
         @keyframes slow-spin-reverse {
-            100% { transform: rotate(-360deg); }
+            100% {
+                transform: rotate(-360deg);
+            }
         }
 
         @keyframes chrono-tick {
-            0%, 100% { transform: rotate(0deg); }
-            50% { transform: rotate(180deg); }
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            50% {
+                transform: rotate(180deg);
+            }
         }
 
         @keyframes temporal-float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-6px) rotate(4deg); }
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-6px) rotate(4deg);
+            }
         }
 
         @keyframes creature-left {
-            0%, 20%, 100% { transform: rotate(0deg); }
-            8%, 12% { transform: rotate(30deg); }
+
+            0%,
+            20%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            8%,
+            12% {
+                transform: rotate(30deg);
+            }
         }
 
         @keyframes creature-right {
-            0%, 20%, 100% { transform: rotate(0deg); }
-            8%, 12% { transform: rotate(-60deg); }
+
+            0%,
+            20%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            8%,
+            12% {
+                transform: rotate(-60deg);
+            }
         }
 
         body {
@@ -1065,6 +1104,7 @@
         }
     </style>
 </head>
+
 <body>
     <div class="chrono-watermark" aria-hidden="true"></div>
     <div class="chrono-watermark-bl" aria-hidden="true"></div>
@@ -1077,21 +1117,25 @@
         <!-- Setup notice if Supabase keys are not yet configured -->
         <div class="setup-banner" id="setupBanner">
             <strong>Supabase Configuration Needed</strong>
-            Update <code>supabase-config.js</code> with your Supabase Project URL and Anon Key, and run <code>supabase-setup.sql</code> in the Supabase SQL Editor before accepting live submissions.
+            Update <code>supabase-config.js</code> with your Supabase Project URL and Anon Key, and run
+            <code>supabase-setup.sql</code> in the Supabase SQL Editor before accepting live submissions.
         </div>
 
         <!-- Header Card -->
         <div class="card header-card">
-            <span class="event-badge"><span class="chrono-hourglass">&#8987;</span> Tantra Utsav 2026–27 &bull; Chrono Registry</span>
+            <span class="event-badge"><span class="chrono-hourglass">&#8987;</span> Tantra Utsav 2026–27 &bull; Chrono
+                Registry</span>
             <h1>Timeverse Hackathon 2026 — Registration</h1>
             <p class="header-desc">
-                Please fill in your participant, team, and payment details below. Your registration will be verified by the organizing team after checking your payment screenshot.
+                Please fill in your participant, team, and payment details below. Your registration will be verified by
+                the organizing team after checking your payment screenshot.
             </p>
             <div class="header-meta">
                 <span class="required-note">* Indicates required question</span>
                 <span>Team Size: 2–3 members</span>
-                <span>Fee: ₹100 / person</span>
-                <span>Round 1 Deadline: 12 Dec 2026</span>
+                <span>
+                     2 Members: ₹200 per team | 3 Members: ₹300 per team</span>
+                <span>Round 1 Deadline: 14 Dec 2026</span>
             </div>
         </div>
 
@@ -1099,7 +1143,8 @@
         <div class="track" id="track">
             <div class="chloe" id="chloe" aria-label="Drag left or right">
                 <svg class="error-message" viewBox="0 0 500 220" aria-hidden="true">
-                    <path id="curve" fill="transparent" d="M73.2,148.6c4-6.1,65.5-96.8,178.6-95.6c111.3,1.2,170.8,90.3,175.1,97" />
+                    <path id="curve" fill="transparent"
+                        d="M73.2,148.6c4-6.1,65.5-96.8,178.6-95.6c111.3,1.2,170.8,90.3,175.1,97" />
                     <text class="error-text" width="500" text-anchor="middle">
                         <textPath href="#curve" startOffset="50%">Oops! Email, please!</textPath>
                     </text>
@@ -1108,21 +1153,22 @@
                 <!-- eye whites -->
                 <div class="eyeWhite" aria-hidden="true">
                     <svg xmlns="http://www.w3.org/2000/svg" width="118" height="57" fill="none">
-                        <ellipse cx="99" cy="28" fill="#fff" rx="19" ry="28"/>
-                        <ellipse cx="19" cy="28" fill="#fff" rx="19" ry="28"/>
+                        <ellipse cx="99" cy="28" fill="#fff" rx="19" ry="28" />
+                        <ellipse cx="19" cy="28" fill="#fff" rx="19" ry="28" />
                     </svg>
                 </div>
 
                 <!-- left eyeball -->
                 <div class="eyeball-left" id="eyeball-left" aria-hidden="true">
                     <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none">
-                        <circle cx="20" cy="20" r="20" fill="url(#left-gradient)"/>
-                        <circle cx="22" cy="11" r="6" fill="#FCF5F3"/>
-                        <circle cx="25" cy="20" r="3" fill="#FCF5F3"/>
+                        <circle cx="20" cy="20" r="20" fill="url(#left-gradient)" />
+                        <circle cx="22" cy="11" r="6" fill="#FCF5F3" />
+                        <circle cx="25" cy="20" r="3" fill="#FCF5F3" />
                         <defs>
-                            <linearGradient id="left-gradient" x1="0" x2="35" y1="17.5" y2="17.5" gradientUnits="userSpaceOnUse">
-                                <stop offset=".317" stop-color="#BD00A9"/>
-                                <stop offset="1" stop-color="#57004E"/>
+                            <linearGradient id="left-gradient" x1="0" x2="35" y1="17.5" y2="17.5"
+                                gradientUnits="userSpaceOnUse">
+                                <stop offset=".317" stop-color="#BD00A9" />
+                                <stop offset="1" stop-color="#57004E" />
                             </linearGradient>
                         </defs>
                     </svg>
@@ -1131,13 +1177,14 @@
                 <!-- right eyeball -->
                 <div class="eyeball-right" id="eyeball-right" aria-hidden="true">
                     <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none">
-                        <circle cx="20" cy="20" r="20" fill="url(#right-gradient)"/>
-                        <circle cx="23" cy="11" r="6" fill="#FCF5F3"/>
-                        <circle cx="26" cy="20" r="3" fill="#FCF5F3"/>
+                        <circle cx="20" cy="20" r="20" fill="url(#right-gradient)" />
+                        <circle cx="23" cy="11" r="6" fill="#FCF5F3" />
+                        <circle cx="26" cy="20" r="3" fill="#FCF5F3" />
                         <defs>
-                            <linearGradient id="right-gradient" x1="0" x2="35" y1="17.5" y2="17.5" gradientUnits="userSpaceOnUse">
-                                <stop offset=".317" stop-color="#BD00A9"/>
-                                <stop offset="1" stop-color="#57004E"/>
+                            <linearGradient id="right-gradient" x1="0" x2="35" y1="17.5" y2="17.5"
+                                gradientUnits="userSpaceOnUse">
+                                <stop offset=".317" stop-color="#BD00A9" />
+                                <stop offset="1" stop-color="#57004E" />
                             </linearGradient>
                         </defs>
                     </svg>
@@ -1147,27 +1194,37 @@
                 <div class="mask">
                     <svg width="232" height="172" fill="none" viewBox="0 0 232 172" xmlns="http://www.w3.org/2000/svg">
                         <defs>
-                            <linearGradient id="gradient-a" x1="117.999" x2="118.004" y1="0" y2="168" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#FFB3BA"/>
-                                <stop offset=".2" stop-color="#FF8FA3"/>
-                                <stop offset=".5" stop-color="#E85A9B"/>
-                                <stop offset=".75" stop-color="#C73A9C"/>
-                                <stop offset="1" stop-color="#8B1A89"/>
+                            <linearGradient id="gradient-a" x1="117.999" x2="118.004" y1="0" y2="168"
+                                gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#FFB3BA" />
+                                <stop offset=".2" stop-color="#FF8FA3" />
+                                <stop offset=".5" stop-color="#E85A9B" />
+                                <stop offset=".75" stop-color="#C73A9C" />
+                                <stop offset="1" stop-color="#8B1A89" />
                             </linearGradient>
                         </defs>
-                        <path fill="url(#gradient-a)" d="M115.972 0c18.723 0 36.111 5.717 50.512 15.501 8.836-12.564 25.962-16.522 39.52-8.694 14.349 8.284 19.264 26.631 10.98 40.98A29.875 29.875 0 0 1 201.197 61c3.096 9.1 4.775 18.853 4.775 29 0 49.706-40.294 78-90 78-49.705 0-90-28.294-90-78 0-11.353 2.103-22.215 5.939-32.218a29.86 29.86 0 0 1-12.888-11.994c-8.284-14.349-3.368-32.696 10.98-40.98 13.405-7.74 30.3-3.958 39.219 8.272C82.847 4.78 98.852 0 115.972 0ZM75.023 82.807c-10.493 0-19 12.536-19 28s8.507 28 19 28c10.494 0 19-12.536 19-28s-8.506-28-19-28Zm80 0c-10.493 0-19 12.536-19 28s8.507 28 19 28c10.494 0 19-12.536 19-28s-8.506-28-19-28Z"/>
-                        <path fill="#FFDBE4" d="M115.023 43.807c40.87 0 74 29.001 74 64.776 0 35.775-33.131 55.224-74 55.224s-74-19.449-74-55.224c0-35.775 33.131-64.776 74-64.776Zm-40 39c-10.493 0-19 12.536-19 28s8.507 28 19 28c10.494 0 19-12.536 19-28s-8.506-28-19-28Zm80 0c-10.493 0-19 12.536-19 28s8.507 28 19 28c10.494 0 19-12.536 19-28s-8.506-28-19-28Z"/>
-                        <path fill="#BD00A9" d="M75.504 75.077c-2.605-.046-8.154 1.337-12.012 3.029-.954.418-.556 1.312.467 1.114 12.928-2.505 20.976 1.09 20.976 1.09.985.357 1.706-.947.879-1.591l-.349-.271c-2.507-2.534-6.355-3.308-9.962-3.371ZM151.051 75.077c2.605-.046 8.153 1.337 12.012 3.029.954.418.556 1.312-.467 1.114-12.928-2.505-20.976 1.09-20.976 1.09-.985.357-1.706-.947-.879-1.591l.348-.271c2.507-2.534 6.355-3.308 9.962-3.371Z"/>
-                        <path stroke="#EFC6B8" stroke-width="2" d="M115 45c40.442 0 73 28.789 73 64.04 0 17.605-8.098 31.049-21.242 40.128C153.58 158.271 135.296 163 115 163c-20.296 0-38.58-4.729-51.758-13.832C50.1 140.089 42 126.645 42 109.04 42 73.789 74.558 45 115 45Z"/>
-                        <ellipse cx="155.023" cy="110.807" stroke="#BD00A9" stroke-width="2" rx="19" ry="28"/>
-                        <ellipse cx="75.023" cy="110.807" stroke="#BD00A9" stroke-width="2" rx="19" ry="28"/>
-                        <path class="nose" fill="#BD00A9" stroke="#BD00A9" d="M118 121.5c1.644 0 3.036.174 4.005.697.473.256.839.591 1.09 1.029.251.439.405 1.014.405 1.774 0 .663-.296 1.333-.804 1.991-.506.657-1.196 1.265-1.912 1.79a4.696 4.696 0 0 1-5.568 0c-.716-.525-1.406-1.133-1.912-1.79-.508-.658-.804-1.328-.804-1.991 0-.76.154-1.335.405-1.774.251-.438.617-.773 1.09-1.029.969-.523 2.361-.697 4.005-.697Z"/>
-                        <ellipse class="nose_light" cx="120" cy="124.501" fill="#FCF5F3" rx="2" ry="1.5"/>
+                        <path fill="url(#gradient-a)"
+                            d="M115.972 0c18.723 0 36.111 5.717 50.512 15.501 8.836-12.564 25.962-16.522 39.52-8.694 14.349 8.284 19.264 26.631 10.98 40.98A29.875 29.875 0 0 1 201.197 61c3.096 9.1 4.775 18.853 4.775 29 0 49.706-40.294 78-90 78-49.705 0-90-28.294-90-78 0-11.353 2.103-22.215 5.939-32.218a29.86 29.86 0 0 1-12.888-11.994c-8.284-14.349-3.368-32.696 10.98-40.98 13.405-7.74 30.3-3.958 39.219 8.272C82.847 4.78 98.852 0 115.972 0ZM75.023 82.807c-10.493 0-19 12.536-19 28s8.507 28 19 28c10.494 0 19-12.536 19-28s-8.506-28-19-28Zm80 0c-10.493 0-19 12.536-19 28s8.507 28 19 28c10.494 0 19-12.536 19-28s-8.506-28-19-28Z" />
+                        <path fill="#FFDBE4"
+                            d="M115.023 43.807c40.87 0 74 29.001 74 64.776 0 35.775-33.131 55.224-74 55.224s-74-19.449-74-55.224c0-35.775 33.131-64.776 74-64.776Zm-40 39c-10.493 0-19 12.536-19 28s8.507 28 19 28c10.494 0 19-12.536 19-28s-8.506-28-19-28Zm80 0c-10.493 0-19 12.536-19 28s8.507 28 19 28c10.494 0 19-12.536 19-28s-8.506-28-19-28Z" />
+                        <path fill="#BD00A9"
+                            d="M75.504 75.077c-2.605-.046-8.154 1.337-12.012 3.029-.954.418-.556 1.312.467 1.114 12.928-2.505 20.976 1.09 20.976 1.09.985.357 1.706-.947.879-1.591l-.349-.271c-2.507-2.534-6.355-3.308-9.962-3.371ZM151.051 75.077c2.605-.046 8.153 1.337 12.012 3.029.954.418.556 1.312-.467 1.114-12.928-2.505-20.976 1.09-20.976 1.09-.985.357-1.706-.947-.879-1.591l.348-.271c2.507-2.534 6.355-3.308 9.962-3.371Z" />
+                        <path stroke="#EFC6B8" stroke-width="2"
+                            d="M115 45c40.442 0 73 28.789 73 64.04 0 17.605-8.098 31.049-21.242 40.128C153.58 158.271 135.296 163 115 163c-20.296 0-38.58-4.729-51.758-13.832C50.1 140.089 42 126.645 42 109.04 42 73.789 74.558 45 115 45Z" />
+                        <ellipse cx="155.023" cy="110.807" stroke="#BD00A9" stroke-width="2" rx="19" ry="28" />
+                        <ellipse cx="75.023" cy="110.807" stroke="#BD00A9" stroke-width="2" rx="19" ry="28" />
+                        <path class="nose" fill="#BD00A9" stroke="#BD00A9"
+                            d="M118 121.5c1.644 0 3.036.174 4.005.697.473.256.839.591 1.09 1.029.251.439.405 1.014.405 1.774 0 .663-.296 1.333-.804 1.991-.506.657-1.196 1.265-1.912 1.79a4.696 4.696 0 0 1-5.568 0c-.716-.525-1.406-1.133-1.912-1.79-.508-.658-.804-1.328-.804-1.991 0-.76.154-1.335.405-1.774.251-.438.617-.773 1.09-1.029.969-.523 2.361-.697 4.005-.697Z" />
+                        <ellipse class="nose_light" cx="120" cy="124.501" fill="#FCF5F3" rx="2" ry="1.5" />
                         <path class="mouth" stroke="#BD00A9" stroke-linecap="round" stroke-width="2"
-                            d="M130.283 141.002c-3.315 2.561-7.811 4-12.5 4-4.688 0-9.185-1.439-12.5-4M132.863 141.968l-.879-.424a5.134 5.134 0 0 1-2.467-2.543M103 142.299l.831-.513A5.137 5.137 0 0 0 106.02 139"/>
-                        <path class="arms" fill="#FFDBE4" stroke="#EBB6A5" stroke-width="2" d="M17.105 139h24.98l5.031 5.031a53.938 53.938 0 0 0 6.972 5.881l5.77 4.088H31.532v2.169c0 6.817-2.99 12.999-9.164 14.242-1.919.387-3.769.589-5.262.589C8.204 171 1 163.831 1 155c0-8.693 6.981-15.776 15.69-15.995l.415-.005ZM214.895 139h-24.981l-5.03 5.031a53.988 53.988 0 0 1-6.972 5.881l-5.77 4.088h28.326v2.169c0 6.817 2.99 12.999 9.164 14.242 1.919.387 3.769.589 5.263.589 8.9 0 16.105-7.169 16.105-16 0-8.693-6.981-15.776-15.689-15.995l-.416-.005Z"/>
-                        <path class="arms_light" fill="#fff" d="M226.009 149.937c1.616 3.555 1.245 7.201-.829 8.144-2.073.943-1.31-2.882-2.926-6.437s-5-5.494-2.926-6.437c2.074-.943 5.065 1.175 6.681 4.73ZM27.603 149.937c1.616 3.555 1.245 7.201-.829 8.144-2.074.943-1.31-2.882-2.926-6.437s-5-5.494-2.926-6.437c2.073-.943 5.065 1.175 6.68 4.73Z"/>
-                        <path class="head_light" fill="#fff" d="M117.5 31c27.062 0 46.5 13.773 46.5 13.773 0 2.45-19.438-9.273-46.5-9.273S71.5 46 66 44.773C66 44.773 90.438 31 117.5 31Z" opacity=".4"/>
+                            d="M130.283 141.002c-3.315 2.561-7.811 4-12.5 4-4.688 0-9.185-1.439-12.5-4M132.863 141.968l-.879-.424a5.134 5.134 0 0 1-2.467-2.543M103 142.299l.831-.513A5.137 5.137 0 0 0 106.02 139" />
+                        <path class="arms" fill="#FFDBE4" stroke="#EBB6A5" stroke-width="2"
+                            d="M17.105 139h24.98l5.031 5.031a53.938 53.938 0 0 0 6.972 5.881l5.77 4.088H31.532v2.169c0 6.817-2.99 12.999-9.164 14.242-1.919.387-3.769.589-5.262.589C8.204 171 1 163.831 1 155c0-8.693 6.981-15.776 15.69-15.995l.415-.005ZM214.895 139h-24.981l-5.03 5.031a53.988 53.988 0 0 1-6.972 5.881l-5.77 4.088h28.326v2.169c0 6.817 2.99 12.999 9.164 14.242 1.919.387 3.769.589 5.263.589 8.9 0 16.105-7.169 16.105-16 0-8.693-6.981-15.776-15.689-15.995l-.416-.005Z" />
+                        <path class="arms_light" fill="#fff"
+                            d="M226.009 149.937c1.616 3.555 1.245 7.201-.829 8.144-2.073.943-1.31-2.882-2.926-6.437s-5-5.494-2.926-6.437c2.074-.943 5.065 1.175 6.681 4.73ZM27.603 149.937c1.616 3.555 1.245 7.201-.829 8.144-2.074.943-1.31-2.882-2.926-6.437s-5-5.494-2.926-6.437c2.073-.943 5.065 1.175 6.68 4.73Z" />
+                        <path class="head_light" fill="#fff"
+                            d="M117.5 31c27.062 0 46.5 13.773 46.5 13.773 0 2.45-19.438-9.273-46.5-9.273S71.5 46 66 44.773C66 44.773 90.438 31 117.5 31Z"
+                            opacity=".4" />
                     </svg>
                 </div>
             </div>
@@ -1196,32 +1253,41 @@
 
                     <div class="field-group" data-field="teamName">
                         <label class="field-label" for="teamName">Team name <span class="req">*</span></label>
-                        <input type="text" id="teamName" name="teamName" placeholder="e.g., ChronoBuilders" autocomplete="organization" required>
+                        <input type="text" id="teamName" name="teamName" placeholder="e.g., ChronoBuilders"
+                            autocomplete="organization" required>
                         <div class="field-error-msg" id="teamNameError"></div>
                     </div>
 
                     <div class="field-group" data-field="teamLeaderName">
-                        <label class="field-label" for="teamLeaderName">Team lead name <span class="req">*</span></label>
-                        <input type="text" id="teamLeaderName" name="teamLeaderName" placeholder="Enter team lead's full name" autocomplete="name" required>
+                        <label class="field-label" for="teamLeaderName">Team lead name <span
+                                class="req">*</span></label>
+                        <input type="text" id="teamLeaderName" name="teamLeaderName"
+                            placeholder="Enter team lead's full name" autocomplete="name" required>
                         <div class="field-error-msg" id="teamLeaderNameError"></div>
                     </div>
 
                     <div class="field-group" data-field="email">
-                        <label class="field-label" for="email">Team lead email address <span class="req">*</span></label>
-                        <input type="email" id="email" name="email" placeholder="example@college.edu" autocomplete="email" required>
+                        <label class="field-label" for="email">Team lead email address <span
+                                class="req">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="example@college.edu"
+                            autocomplete="email" required>
                         <div class="field-error-msg" id="emailError"></div>
                     </div>
 
                     <div class="field-group" data-field="mobileNumber">
-                        <label class="field-label" for="mobileNumber">Team lead mobile number <span class="req">*</span></label>
+                        <label class="field-label" for="mobileNumber">Team lead mobile number <span
+                                class="req">*</span></label>
                         <div class="field-hint">Enter a 10-digit WhatsApp / active mobile number.</div>
-                        <input type="tel" id="mobileNumber" name="mobileNumber" placeholder="9876543210" inputmode="numeric" maxlength="15" autocomplete="tel" required>
+                        <input type="tel" id="mobileNumber" name="mobileNumber" placeholder="9876543210"
+                            inputmode="numeric" maxlength="15" autocomplete="tel" required>
                         <div class="field-error-msg" id="mobileNumberError"></div>
                     </div>
 
                     <div class="field-group" data-field="collegeName">
-                        <label class="field-label" for="collegeName">College / University name <span class="req">*</span></label>
-                        <input type="text" id="collegeName" name="collegeName" placeholder="Enter your college or university name" required>
+                        <label class="field-label" for="collegeName">College / University name <span
+                                class="req">*</span></label>
+                        <input type="text" id="collegeName" name="collegeName"
+                            placeholder="Enter your college or university name" required>
                         <div class="field-error-msg" id="collegeNameError"></div>
                     </div>
                 </div>
@@ -1230,7 +1296,8 @@
                 <div class="card team-members-card">
                     <div class="chrono-step">Epoch 02 // Crew Roster</div>
                     <h2 class="section-heading">Team Size &amp; Members</h2>
-                    <p class="section-sub">Select your team size (2 or 3 members &bull; ₹100 per person) and list each member's full name.</p>
+                    <p class="section-sub">Select your team size (2 or 3 members &bull; ₹100 per person) and list each
+                        member's full name.</p>
 
                     <div class="field-group">
                         <label class="field-label">Number of team members <span class="req">*</span></label>
@@ -1248,7 +1315,8 @@
 
                     <div class="field-group" id="membersFieldGroup">
                         <label class="field-label">Member names <span class="req">*</span></label>
-                        <div class="field-hint" id="memberNamesHint">Member 1 auto-fills from Team Lead Name (you can edit it if needed).</div>
+                        <div class="field-hint" id="memberNamesHint">Member 1 auto-fills from Team Lead Name (you can
+                            edit it if needed).</div>
 
                         <div class="members-stack">
                             <div class="member-row" id="member1Row">
@@ -1256,7 +1324,8 @@
                                     <span class="member-badge">Member 1 (Team Lead)</span>
                                     <span class="member-auto-tag" id="member1SyncBadge">Synced with Lead</span>
                                 </div>
-                                <input type="text" id="member1Name" name="member1Name" placeholder="Enter Member 1 full name" required>
+                                <input type="text" id="member1Name" name="member1Name"
+                                    placeholder="Enter Member 1 full name" required>
                                 <div class="field-error-msg" id="member1NameError"></div>
                             </div>
 
@@ -1264,7 +1333,8 @@
                                 <div class="member-row-header">
                                     <span class="member-badge">Member 2 (Teammate)</span>
                                 </div>
-                                <input type="text" id="member2Name" name="member2Name" placeholder="Enter Member 2 full name" required>
+                                <input type="text" id="member2Name" name="member2Name"
+                                    placeholder="Enter Member 2 full name" required>
                                 <div class="field-error-msg" id="member2NameError"></div>
                             </div>
 
@@ -1272,7 +1342,8 @@
                                 <div class="member-row-header">
                                     <span class="member-badge">Member 3 (Teammate)</span>
                                 </div>
-                                <input type="text" id="member3Name" name="member3Name" placeholder="Enter Member 3 full name">
+                                <input type="text" id="member3Name" name="member3Name"
+                                    placeholder="Enter Member 3 full name">
                                 <div class="field-error-msg" id="member3NameError"></div>
                             </div>
                         </div>
@@ -1283,7 +1354,8 @@
                 <div class="card">
                     <div class="chrono-step">Epoch 03 // Temporal Pass &amp; Payment</div>
                     <h2 class="section-heading">Payment &amp; Screenshot Upload</h2>
-                    <p class="section-sub">Scan the QR code below or tap Pay via UPI App, then upload your payment screenshot.</p>
+                    <p class="section-sub">Scan the QR code below or tap Pay via UPI App, then upload your payment
+                        screenshot.</p>
 
                     <div class="field-group">
                         <label class="field-label">Payment QR code</label>
@@ -1305,11 +1377,14 @@
                     </div>
 
                     <div class="field-group" data-field="paymentScreenshot" id="screenshotFieldGroup">
-                        <label class="field-label" for="paymentScreenshot">Payment screenshot <span class="req">*</span></label>
-                        <div class="field-hint">Upload or paste (<code>Ctrl+V</code>) a clear screenshot showing the transaction ID &amp; status (PNG, JPG, WEBP &mdash; max 5 MB).</div>
+                        <label class="field-label" for="paymentScreenshot">Payment screenshot <span
+                                class="req">*</span></label>
+                        <div class="field-hint">Upload or paste (<code>Ctrl+V</code>) a clear screenshot showing the
+                            transaction ID &amp; status (PNG, JPG, WEBP &mdash; max 5 MB).</div>
 
                         <label class="upload-zone" id="uploadZone" for="paymentScreenshot">
-                            <input type="file" id="paymentScreenshot" name="paymentScreenshot" accept="image/png,image/jpeg,image/webp" required>
+                            <input type="file" id="paymentScreenshot" name="paymentScreenshot"
+                                accept="image/png,image/jpeg,image/webp" required>
                             <div class="upload-title">Click to upload, drag &amp; drop, or paste screenshot</div>
                             <div class="upload-sub">Accepted formats: PNG, JPG, JPEG, WEBP (up to 5 MB)</div>
                         </label>
@@ -1340,12 +1415,14 @@
             <div class="success-icon">&#10003;</div>
             <h2 style="font-size: 1.35rem; margin-bottom: 6px;">Registration Submitted!</h2>
             <p style="color: var(--text-secondary); font-size: 0.9375rem;">
-                Thank you for registering for <strong>Timeverse Hackathon 2026</strong>. Your payment screenshot has been uploaded and is currently <strong>Pending Verification</strong> by our admin team.
+                Thank you for registering for <strong>Timeverse Hackathon 2026</strong>. Your payment screenshot has
+                been uploaded and is currently <strong>Pending Verification</strong> by our admin team.
             </p>
             <div class="success-summary" id="successSummary"></div>
             <p id="emailNotice" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;"></p>
             <div class="success-actions">
-                <a href="https://chat.whatsapp.com/CrIOaciIDD9DcQdzLD6b3x" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration: none;">
+                <a href="https://chat.whatsapp.com/CrIOaciIDD9DcQdzLD6b3x" target="_blank" rel="noopener noreferrer"
+                    class="btn-primary" style="text-decoration: none;">
                     Join Official WhatsApp Group
                 </a>
                 <button type="button" class="btn-outline" id="printPassBtn">Print / Save Pass</button>
@@ -1354,7 +1431,7 @@
         </div>
 
         <p class="footer-note">
-            Timeverse Hackathon 2026 &bull; Tantra Utsav &bull; 
+            Timeverse Hackathon 2026 &bull; Tantra Utsav &bull;
         </p>
     </div>
 
@@ -2434,4 +2511,5 @@
         })();
     </script>
 </body>
+
 </html>
