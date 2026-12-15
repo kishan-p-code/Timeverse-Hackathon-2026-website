@@ -1354,25 +1354,12 @@
                 <div class="card">
                     <div class="chrono-step">Epoch 03 // Temporal Pass &amp; Payment</div>
                     <h2 class="section-heading">Payment &amp; Screenshot Upload</h2>
-                    <p class="section-sub">Scan the QR code below or tap Pay via UPI App, then upload your payment
-                        screenshot.</p>
+                    <p class="section-sub">Scan the QR code below, then upload your payment screenshot.</p>
 
                     <div class="field-group">
                         <label class="field-label">Payment QR code</label>
                         <div class="qr-panel">
                             <div class="qr-box" id="qrContainer" aria-label="Payment QR Code"></div>
-                            <div class="qr-details">
-                                <h3 id="payeeNameText">Tantra Utsav - Timeverse Hackathon</h3>
-                                <div class="fee-pill" id="feePill">2 Members &bull; ₹200 (₹100/person)</div>
-                                <p id="feeText">₹100 per person (2 Members: ₹200 | 3 Members: ₹300)</p>
-                                <div class="upi-actions">
-                                    <div class="upi-chip">
-                                        <span>UPI ID: <span id="upiIdText">sahilsingh272003-1@oksbi</span></span>
-                                        <button type="button" class="copy-btn" id="copyUpiBtn">Copy</button>
-                                    </div>
-                                    <a href="#" class="upi-app-btn" id="upiAppBtn">Pay ₹200 via UPI App &rarr;</a>
-                                </div>
-                            </div>
                         </div>
                     </div>
 
@@ -1474,21 +1461,10 @@
             const draftStatusPill = document.getElementById("draftStatusPill");
 
             // Payment / QR elements
-            const upiId = cfg.UPI_ID || "sahilsingh272003-1";
-            const payeeName = cfg.PAYEE_NAME || "Tantra Utsav - Timeverse Hackathon";
             const feePerPerson = Number(cfg.FEE_PER_PERSON) > 0 ? Number(cfg.FEE_PER_PERSON) : 100;
             const organizerEmail = cfg.ORGANIZER_EMAIL || "tantrautsav26@gmail.com";
 
-            document.getElementById("upiIdText").textContent = upiId;
-            document.getElementById("payeeNameText").textContent = payeeName;
-            const feeTextEl = document.getElementById("feeText");
-            if (feeTextEl && cfg.REGISTRATION_FEE_TEXT) {
-                feeTextEl.textContent = cfg.REGISTRATION_FEE_TEXT;
-            }
-
             const qrContainer = document.getElementById("qrContainer");
-            const upiAppBtn = document.getElementById("upiAppBtn");
-            const feePill = document.getElementById("feePill");
 
             function getSelectedMemberCount() {
                 const checked = document.querySelector("input[name='numberOfMembers']:checked");
@@ -1506,20 +1482,9 @@
                 return count === 3 ? "./Qrcode%20300.jpeg" : "./QRcode200.jpeg";
             }
 
-            function buildUpiPayload(amount) {
-                const team = teamNameInput.value.trim();
-                const note = team ? `Timeverse 2026 - ${team.slice(0, 24)}` : "Timeverse Hackathon 2026";
-                return `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
-            }
-
             function renderPaymentInfo() {
                 const count = getSelectedMemberCount();
                 const totalFee = getFeeAmount(count);
-                feePill.textContent = `${count} Members • ₹${totalFee} (₹${feePerPerson}/person)`;
-
-                const upiPayload = buildUpiPayload(totalFee);
-                upiAppBtn.href = upiPayload;
-                upiAppBtn.innerHTML = `Pay ₹${totalFee} via UPI App &rarr;`;
 
                 const qrImageUrl = getQrImageForSize(count);
                 if (qrImageUrl) {
@@ -1533,31 +1498,10 @@
                         img.src = qrImageUrl;
                     }
                     img.alt = `Payment QR Code for ₹${totalFee}`;
-                } else if (window.QRCode) {
-                    qrContainer.innerHTML = "";
-                    new QRCode(qrContainer, {
-                        text: upiPayload,
-                        width: 140,
-                        height: 140,
-                        colorDark: "#0f172a",
-                        colorLight: "#ffffff",
-                        correctLevel: QRCode.CorrectLevel.M
-                    });
                 } else {
-                    qrContainer.innerHTML = "<span style='font-size:0.75rem;color:#64748b;text-align:center;'>QR Unavailable<br>Use UPI ID</span>";
+                    qrContainer.innerHTML = "<span style='font-size:0.75rem;color:#64748b;text-align:center;'>QR unavailable</span>";
                 }
             }
-
-            // Copy UPI ID
-            document.getElementById("copyUpiBtn").addEventListener("click", async function () {
-                try {
-                    await navigator.clipboard.writeText(upiId);
-                    this.textContent = "Copied!";
-                    setTimeout(() => { this.textContent = "Copy"; }, 1800);
-                } catch {
-                    this.textContent = upiId;
-                }
-            });
 
             // Sync Member 1 with Team Lead Name unless user manually diverges
             let member1ManuallyEdited = false;
